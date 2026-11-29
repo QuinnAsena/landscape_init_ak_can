@@ -188,6 +188,47 @@ Two consequences. **(1) 324 concurrent workers is PROVEN, not merely bounded.** 
 
 ---
 
+### 2026-11-29 — Catch-up batches 5–7: lcp05 is the slowest simfalse; big batches start in the early afternoon; final processing stage generated
+**Context:** `qhist` for 8218704, 8218706 and 8218707[1], and processing stage 2 (8326682–8326685). Node contents were read from `cmdfile_chA_0{5,6,7}.sh`; nodes take contiguous blocks of four lines.
+
+**Run times, `simfalse`, per run (= node elapsed):**
+
+| | fri10 | fri15 | fri30 | fri60 | fri120 |
+|---|---|---|---|---|---|
+| lcp05 | 1.98–2.37 | 2.43–2.75 | 2.92–3.00 | 3.21–3.38 | **3.36–3.43** |
+| lcp06 | 1.81–2.17 | 2.36–2.56 | 2.77–2.88 | 2.94–3.11 | 3.09–3.16 |
+
+lcp05 fri120 at **3.43 h** is the slowest simfalse run of the round. It came in under the 3.6–3.7 h projected on 11-27, at ~1.02× lcp01 rather than 1.0–1.1×.
+
+**`simtrue`, per node** (four different runs, so elapsed is the slowest of them): lcp05 fri10–60 **3.67 h**, lcp01 3.55, lcp06 fri60/120 3.38, lcp02–04 3.10–3.19. The worst run is 61% of the 6 h walltime.
+
+**Peak memory 202 GB** (lcp05 fri60), 86% of 235. This is the highest of the round and still has 33 GB to spare.
+
+**Queue:**
+
+| gap | hours | nodes |
+|---|---|---|
+| b4 → b5 (26-1638 → 27-1357) | 21.3 | 16 |
+| b5 → b6 (27-1743 → 28-1353) | 20.2 | 16 |
+| b6 → b7 (28-1924 → 29-0458) | 9.6 | **2** |
+
+**Start times cluster in the early afternoon.** Four consecutive 16-node batches first started at **14:23, 13:47, 13:57 and 13:53** (b3 on the 24th, b4–b6 on the 26th–28th), and b1 started at 12:29. b2 is the exception at 22:37. The 2-node b7 started at 04:58.
+
+*Inferred, not confirmed:* something regularly frees a large block of nodes around 13:50 MT, such as a daily reservation ending. If so, a batch that finishes in the late afternoon waits ~20 h for the next day's window, and b3→b4's 44 h is one missed window. Under that reading, a round of big batches advances by **about one batch a day, whatever the run time**. That would explain why lowering the walltime changed nothing. Start times of other users' large economy jobs, or a question to NCAR, would settle it. The lever it would point to for the next round is fewer, larger batches, not shorter ones.
+
+**Processing on economy varies from 0.7 to 2.8 h a cycle, which qualifies the 11-27 entry's "not slow".** Stage 2 ran on Friday 27th from 08:27 to 19:43: **11.3 h for 4 batches, ~2.8 h a cycle**, against stage 1's ~40 min on the 24th. 8326683[1] started 4.5 h after its sibling [0]. Worst node 0.61 h (lcp04 b01[1], the fri120 node as usual). Planning range: **~40 min to ~3 h a cycle**.
+
+**Final processing stage, generated 2026-11-29.** It covers everything the round has not yet processed: simtrue for lcp01–04 (in batch 6), plus both sims for lcp05/06 (batches 5, 6 and 7):
+```
+bash analysis-scripts/generate_process_cmdfiles.sh --kind scenario --analysis area_dom --gcm NorEsm2-MMssp245 --sim true --landscapes "01 02 03 04"
+bash analysis-scripts/generate_process_cmdfiles.sh --kind scenario --analysis area_dom --gcm NorEsm2-MMssp245 --landscapes "05 06"
+```
+That is 150 lines in 8 files: 01–04 `_b01` at 5 lines each, 05/06 `_b01` at 36 and `_b02` at 29, where the 5 simtrue lines sort after the simfalse ones. The second call's WARNING about the 01–04 files is expected, because the first call wrote them. The stage-2 files were deleted first; they are tracked in `8b14d08`. **Submit only after 8218707 has finished**, because the lcp05 fri120 and lcp06 simtrue runs come from it, and `process_*.R` `stop()`s on a missing sqlite. Expect **1,350 parquet** (150 × 9). The round as a whole should then hold **3,510** (390 × 9).
+
+**The model round is COMPLETE.** 8218707 ended 29-0836, and its [0] (lcp05 fri120 simtrue + lcp06 fri10/15/30) ran 3.64 h. That fits the 3.67 h lcp05 simtrue node in 706. All 390 runs ran 17–29 November, ~12 days for ~25 h of batch compute.
+
+---
+
 ### 2026-11-27 — Catch-up batches 3–4: run times as predicted; the 6 h walltime did NOT shorten the queue; economy processing is not slow
 **Context:** `qhist` for 8218701–8218703 and processing stage 1 (8296490–8296493). Subjob → config mapping read from `cmdfile_chA_0{2,3,4}.sh`, not inferred; every node ran four identical runs.
 

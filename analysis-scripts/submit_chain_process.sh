@@ -41,7 +41,8 @@ fi
 # expected cost did NOT materialise: measured 2026-11-24 on economy, four batches ran
 # back to back with inter-batch gaps of 2, 13 and 1 min, ~40 min a cycle -- no slower
 # than premium's ~53 min (2026-11-13/14). A 1 h request backfills almost at once.
-# One weekday-morning sample; September's ~2.9 h/cycle shows a busy spell can be slower.
+# One weekday-morning sample; September's ~2.9 h/cycle shows a busy spell can be slower,
+# and stage 2 on 2026-11-27 (day after Thanksgiving) ran ~2.8 h/cycle. Plan on 40 min-3 h.
 LAUNCH="launch_cf -A UCEM0001 -l walltime=1:00:00 --steps-per-node ${STEPS_PER_NODE} --ppn 128 --nthreads ${NTHREADS} --mem 235GB -l job_priority=economy"
 
 script_dir=$(cd "$(dirname "$0")" && pwd)
