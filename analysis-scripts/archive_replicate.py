@@ -54,6 +54,7 @@ import argparse
 import hashlib
 import io
 import json
+import multiprocessing
 import os
 import platform
 import shutil
@@ -448,7 +449,11 @@ def main():
           f"output  {out_dir}\nworkers {args.workers}", flush=True)
 
     bucket_col = {t: next((c for c in ("ru", "rid") if c in dict(cols[t])), None) for t in tables}
-    with ProcessPoolExecutor(max_workers=args.workers) as ex:
+    # "spawn" on every platform. It is what Windows uses, where this script was verified. On
+    # Linux, Python <= 3.13 defaults to fork, and forking a process that already has threads
+    # (numpy's BLAS starts some at import) can deadlock a worker.
+    with ProcessPoolExecutor(max_workers=args.workers,
+                             mp_context=multiprocessing.get_context("spawn")) as ex:
         # independent sqlite aggregates run alongside pass 1
         agg_futs = [ex.submit(task_sqlite_aggregates, src, t) for t in tables]
         cnt_futs = [ex.submit(task_sqlite_counts, src, t, n) for t in tables for n, d in cols[t] if d == "TEXT"]
