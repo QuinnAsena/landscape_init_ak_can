@@ -1,0 +1,2283 @@
+{
+ "verified": true,
+ "problems": [],
+ "converter": "archive_replicate 1.0 (2026-12-01)",
+ "created": "2026-12-01T14:40:01-0500",
+ "host": "hansenws2",
+ "python": "3.11.9",
+ "pyarrow": "24.0.0",
+ "numpy": "2.4.4",
+ "source": {
+  "rep_dir": "D:\\quinn\\iland-compression-tests\\rep_3",
+  "sqlite": "NorEsm2-MMssp245_dbh2.5_onlysimfalse_fri60_3.sqlite",
+  "sqlite_bytes": 41280811008,
+  "sqlite_mtime": 1795909956
+ },
+ "archive_bytes": {
+  "tables": 7998473385,
+  "files_tar_zst": 18243628,
+  "total": 8016717013
+ },
+ "settings": {
+  "parquet_zstd_level": 3,
+  "row_group": 1048576,
+  "ru_bucket_width": 1024,
+  "target_part_rows": 16000000,
+  "low_cardinality": 0.05,
+  "tar_zstd_level": 9,
+  "workers": 16,
+  "chunk_rows": 4000000
+ },
+ "timings_s": {
+  "pass1_s": 214.6287474000128,
+  "pass2_s": 78.89517540007364,
+  "sqlite_aggregates_wait_s": 26.82814509992022,
+  "files_s": 1.9030454000458121,
+  "total_s": 324.79932260513306
+ },
+ "tables": {
+  "carbon": {
+   "schema": [
+    [
+     "year",
+     "int64"
+    ],
+    [
+     "ru",
+     "int64"
+    ],
+    [
+     "rid",
+     "int64"
+    ],
+    [
+     "area_ha",
+     "double"
+    ],
+    [
+     "stem_c",
+     "double"
+    ],
+    [
+     "stem_n",
+     "double"
+    ],
+    [
+     "branch_c",
+     "double"
+    ],
+    [
+     "branch_n",
+     "double"
+    ],
+    [
+     "foliage_c",
+     "double"
+    ],
+    [
+     "foliage_n",
+     "double"
+    ],
+    [
+     "coarseRoot_c",
+     "double"
+    ],
+    [
+     "coarseRoot_n",
+     "double"
+    ],
+    [
+     "fineRoot_c",
+     "double"
+    ],
+    [
+     "fineRoot_n",
+     "double"
+    ],
+    [
+     "regeneration_c",
+     "double"
+    ],
+    [
+     "regeneration_n",
+     "double"
+    ],
+    [
+     "snags_c",
+     "double"
+    ],
+    [
+     "snags_n",
+     "double"
+    ],
+    [
+     "snagsOther_c",
+     "double"
+    ],
+    [
+     "snagsOther_n",
+     "double"
+    ],
+    [
+     "snagsOther_c_ag",
+     "double"
+    ],
+    [
+     "downedWood_c",
+     "double"
+    ],
+    [
+     "downedWood_n",
+     "double"
+    ],
+    [
+     "downedWood_c_ag",
+     "double"
+    ],
+    [
+     "litter_c",
+     "double"
+    ],
+    [
+     "litter_n",
+     "double"
+    ],
+    [
+     "litter_c_ag",
+     "double"
+    ],
+    [
+     "soil_c",
+     "double"
+    ],
+    [
+     "soil_n",
+     "double"
+    ],
+    [
+     "understorey_c",
+     "double"
+    ]
+   ],
+   "float32": [],
+   "byte_stream_split": [
+    "stem_c",
+    "stem_n",
+    "branch_c",
+    "branch_n",
+    "foliage_c",
+    "foliage_n",
+    "coarseRoot_c",
+    "coarseRoot_n",
+    "fineRoot_c",
+    "fineRoot_n",
+    "regeneration_c",
+    "regeneration_n",
+    "snags_c",
+    "snags_n",
+    "snagsOther_c",
+    "snagsOther_n",
+    "snagsOther_c_ag",
+    "downedWood_c",
+    "downedWood_n",
+    "downedWood_c_ag",
+    "litter_c",
+    "litter_n",
+    "litter_c_ag",
+    "soil_c",
+    "soil_n",
+    "understorey_c"
+   ],
+   "dictionary": [
+    "year",
+    "ru",
+    "rid",
+    "area_ha"
+   ],
+   "sort_keys": [
+    "ru",
+    "rid",
+    "year"
+   ],
+   "distinct_ratio": {
+    "area_ha": 4.943054138400497e-05,
+    "stem_c": 0.9980529248121095,
+    "stem_n": 0.9980532998121096,
+    "branch_c": 0.9974028687372274,
+    "branch_n": 0.9974240128502356,
+    "foliage_c": 0.9980524459895079,
+    "foliage_n": 0.9980535498121095,
+    "coarseRoot_c": 0.9974429810841381,
+    "coarseRoot_n": 0.997469279898854,
+    "fineRoot_c": 0.9979902489330037,
+    "fineRoot_n": 0.9979908739330037,
+    "regeneration_c": 0.9704122712338821,
+    "regeneration_n": 0.9704122712338821,
+    "snags_c": 0.9999314826846326,
+    "snags_n": 0.9999314826846326,
+    "snagsOther_c": 0.9939908741184891,
+    "snagsOther_n": 0.9939907491184892,
+    "snagsOther_c_ag": 0.9939908741184891,
+    "downedWood_c": 1.0,
+    "downedWood_n": 0.7755839826022757,
+    "downedWood_c_ag": 1.0,
+    "litter_c": 1.0,
+    "litter_n": 1.0,
+    "litter_c_ag": 1.0,
+    "soil_c": 1.0,
+    "soil_n": 1.0,
+    "understorey_c": 0.870964653569846
+   },
+   "parts": 1,
+   "rows": 5372076,
+   "bytes": 882635127,
+   "fingerprint": "5ad7529de8063e75",
+   "fingerprint_matches": true,
+   "aggregates_match": true,
+   "sqlite_aggregates": {
+    "rows": 5372076,
+    "cols": {
+     "year": {
+      "nonnull": 5372076,
+      "sum": 230999268,
+      "min": 0,
+      "max": 86
+     },
+     "ru": {
+      "nonnull": 5372076,
+      "sum": 165849416310,
+      "min": -1,
+      "max": 61746
+     },
+     "rid": {
+      "nonnull": 5372076,
+      "sum": 166681201647,
+      "min": -1,
+      "max": 62001
+     },
+     "area_ha": {
+      "nonnull": 5372076,
+      "sum": 10006324.140000165,
+      "min": 0.01,
+      "max": 57507.610000001885
+     },
+     "stem_c": {
+      "nonnull": 5372076,
+      "sum": 153235390638.26147,
+      "min": 0.0,
+      "max": 85652.11752545834
+     },
+     "stem_n": {
+      "nonnull": 5372076,
+      "sum": 381360985.79123294,
+      "min": 0.0,
+      "max": 238.76430618898607
+     },
+     "branch_c": {
+      "nonnull": 5372076,
+      "sum": 23106798858.708908,
+      "min": 0.0,
+      "max": 23932.486385107044
+     },
+     "branch_n": {
+      "nonnull": 5372076,
+      "sum": 56977408.85577492,
+      "min": 0.0,
+      "max": 60.37246755004308
+     },
+     "foliage_c": {
+      "nonnull": 5372076,
+      "sum": 8866703251.296669,
+      "min": 0.0,
+      "max": 4113.360159652308
+     },
+     "foliage_n": {
+      "nonnull": 5372076,
+      "sum": 168362397.8915664,
+      "min": 0.0,
+      "max": 58.240513232667105
+     },
+     "coarseRoot_c": {
+      "nonnull": 5372076,
+      "sum": 64715139629.11939,
+      "min": 0.0,
+      "max": 37426.66065096855
+     },
+     "coarseRoot_n": {
+      "nonnull": 5372076,
+      "sum": 161786958.96931666,
+      "min": 0.0,
+      "max": 101.25028240657463
+     },
+     "fineRoot_c": {
+      "nonnull": 5372076,
+      "sum": 6567090986.588907,
+      "min": 0.0,
+      "max": 3058.2831095531583
+     },
+     "fineRoot_n": {
+      "nonnull": 5372076,
+      "sum": 145935355.2575313,
+      "min": 0.0,
+      "max": 67.96184687895908
+     },
+     "regeneration_c": {
+      "nonnull": 5372076,
+      "sum": 2288136344.115692,
+      "min": 0.0,
+      "max": 7572.755976378548
+     },
+     "regeneration_n": {
+      "nonnull": 5372076,
+      "sum": 15213843.953146297,
+      "min": 0.0,
+      "max": 43.758903419722415
+     },
+     "snags_c": {
+      "nonnull": 5372076,
+      "sum": 22138767258.09293,
+      "min": 0.0,
+      "max": 62898.894475395646
+     },
+     "snags_n": {
+      "nonnull": 5372076,
+      "sum": 296910255.929833,
+      "min": 0.0,
+      "max": 367.388515163595
+     },
+     "snagsOther_c": {
+      "nonnull": 5372076,
+      "sum": 2441108397.734206,
+      "min": 0.0,
+      "max": 29494.173106798615
+     },
+     "snagsOther_n": {
+      "nonnull": 5372076,
+      "sum": 6795217.399811944,
+      "min": 0.0,
+      "max": 80.25794077205575
+     },
+     "snagsOther_c_ag": {
+      "nonnull": 5372076,
+      "sum": 507762641.3195049,
+      "min": 0.0,
+      "max": 9932.212206419057
+     },
+     "downedWood_c": {
+      "nonnull": 5372076,
+      "sum": 1148436225100.3303,
+      "min": 1237.1662554598204,
+      "max": 691805.8875904611
+     },
+     "downedWood_n": {
+      "nonnull": 5372076,
+      "sum": 2182904582.552577,
+      "min": 0.0,
+      "max": 4117.520228824993
+     },
+     "downedWood_c_ag": {
+      "nonnull": 5372076,
+      "sum": 49551363066.42166,
+      "min": 106.65743995830461,
+      "max": 25661.049535644255
+     },
+     "litter_c": {
+      "nonnull": 5372076,
+      "sum": 59743504147.814255,
+      "min": 175.8773452512316,
+      "max": 33876.01677285374
+     },
+     "litter_n": {
+      "nonnull": 5372076,
+      "sum": 1486520500.6225176,
+      "min": 6.280386799800369,
+      "max": 1095.4687419452864
+     },
+     "litter_c_ag": {
+      "nonnull": 5372076,
+      "sum": 34673402892.80097,
+      "min": 159.30482099275318,
+      "max": 29285.488248465317
+     },
+     "soil_c": {
+      "nonnull": 5372076,
+      "sum": 1546365037139.1772,
+      "min": 120760.73449737662,
+      "max": 439200.2830852059
+     },
+     "soil_n": {
+      "nonnull": 5372076,
+      "sum": 61992138362.15971,
+      "min": 4856.142074715499,
+      "max": 17592.041315673192
+     },
+     "understorey_c": {
+      "nonnull": 5372076,
+      "sum": 10461108661.705431,
+      "min": 0.5,
+      "max": 16995.712323086856
+     }
+    }
+   },
+   "problems": [],
+   "part_files": [
+    {
+     "file": "part-0000.parquet",
+     "rows": 5372076,
+     "bytes": 882635127
+    }
+   ]
+  },
+  "fire": {
+   "schema": [
+    [
+     "year",
+     "int64"
+    ],
+    [
+     "fireId",
+     "int64"
+    ],
+    [
+     "area_plan_m2",
+     "int64"
+    ],
+    [
+     "area_m2",
+     "int64"
+    ],
+    [
+     "iterations",
+     "int64"
+    ],
+    [
+     "coord_x",
+     "float"
+    ],
+    [
+     "coord_y",
+     "float"
+    ],
+    [
+     "n_trees",
+     "int64"
+    ],
+    [
+     "n_trees_died",
+     "double"
+    ],
+    [
+     "basalArea_total",
+     "double"
+    ],
+    [
+     "basalArea_died",
+     "double"
+    ],
+    [
+     "psme_died",
+     "float"
+    ],
+    [
+     "avgFuel_kg_ha",
+     "double"
+    ],
+    [
+     "windSpeed",
+     "double"
+    ],
+    [
+     "windDirection",
+     "double"
+    ]
+   ],
+   "float32": [
+    "coord_x",
+    "coord_y",
+    "psme_died"
+   ],
+   "byte_stream_split": [
+    "coord_x",
+    "coord_y",
+    "n_trees_died",
+    "basalArea_total",
+    "basalArea_died",
+    "avgFuel_kg_ha",
+    "windSpeed",
+    "windDirection"
+   ],
+   "dictionary": [
+    "year",
+    "fireId",
+    "area_plan_m2",
+    "area_m2",
+    "iterations",
+    "n_trees",
+    "psme_died"
+   ],
+   "sort_keys": [],
+   "distinct_ratio": {
+    "coord_x": 1.0,
+    "coord_y": 1.0,
+    "n_trees_died": 1.0,
+    "basalArea_total": 1.0,
+    "basalArea_died": 1.0,
+    "psme_died": 0.047619047619047616,
+    "avgFuel_kg_ha": 1.0,
+    "windSpeed": 1.0,
+    "windDirection": 1.0
+   },
+   "parts": 1,
+   "rows": 21,
+   "bytes": 6088,
+   "fingerprint": "a92df79ab8764fdc",
+   "fingerprint_matches": true,
+   "aggregates_match": true,
+   "sqlite_aggregates": {
+    "rows": 21,
+    "cols": {
+     "year": {
+      "nonnull": 21,
+      "sum": 993,
+      "min": 2,
+      "max": 84
+     },
+     "fireId": {
+      "nonnull": 21,
+      "sum": 231,
+      "min": 1,
+      "max": 21
+     },
+     "area_plan_m2": {
+      "nonnull": 21,
+      "sum": 635852460,
+      "min": 10000,
+      "max": 134039902
+     },
+     "area_m2": {
+      "nonnull": 21,
+      "sum": 639205600,
+      "min": 16000,
+      "max": 134346000
+     },
+     "iterations": {
+      "nonnull": 21,
+      "sum": 3534,
+      "min": 2,
+      "max": 536
+     },
+     "coord_x": {
+      "nonnull": 21,
+      "sum": 294850.0,
+      "min": 170.0,
+      "max": 24710.0
+     },
+     "coord_y": {
+      "nonnull": 21,
+      "sum": 262850.0,
+      "min": 510.0,
+      "max": 24790.0
+     },
+     "n_trees": {
+      "nonnull": 21,
+      "sum": 107558457,
+      "min": 3824,
+      "max": 23053953
+     },
+     "n_trees_died": {
+      "nonnull": 21,
+      "sum": 79316748.0,
+      "min": 2888.0,
+      "max": 17681269.0
+     },
+     "basalArea_total": {
+      "nonnull": 21,
+      "sum": 1117154.033084997,
+      "min": 28.258573761936432,
+      "max": 186103.32465055864
+     },
+     "basalArea_died": {
+      "nonnull": 21,
+      "sum": 542803.5160761154,
+      "min": 11.250373092889046,
+      "max": 95192.60128299736
+     },
+     "psme_died": {
+      "nonnull": 21,
+      "sum": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     },
+     "avgFuel_kg_ha": {
+      "nonnull": 21,
+      "sum": 289211.8109964006,
+      "min": 3266.2429349114072,
+      "max": 37470.65763133222
+     },
+     "windSpeed": {
+      "nonnull": 21,
+      "sum": 392.1995975221972,
+      "min": 11.28199203435378,
+      "max": 26.121246152585663
+     },
+     "windDirection": {
+      "nonnull": 21,
+      "sum": 4843.416773815038,
+      "min": 185.4302671005554,
+      "max": 268.2005342604127
+     }
+    }
+   },
+   "problems": [],
+   "part_files": [
+    {
+     "file": "part-0000.parquet",
+     "rows": 21,
+     "bytes": 6088
+    }
+   ]
+  },
+  "runinfo": {
+   "schema": [
+    [
+     "timestamp",
+     "string"
+    ],
+    [
+     "version",
+     "string"
+    ]
+   ],
+   "float32": [],
+   "byte_stream_split": [],
+   "dictionary": [
+    "timestamp",
+    "version"
+   ],
+   "sort_keys": [],
+   "distinct_ratio": {},
+   "parts": 1,
+   "rows": 1,
+   "bytes": 1049,
+   "fingerprint": "a0b5046ce80f335b",
+   "fingerprint_matches": true,
+   "aggregates_match": true,
+   "sqlite_aggregates": {
+    "rows": 1,
+    "cols": {
+     "timestamp": {
+      "nonnull": 1
+     },
+     "version": {
+      "nonnull": 1
+     }
+    }
+   },
+   "problems": [],
+   "part_files": [
+    {
+     "file": "part-0000.parquet",
+     "rows": 1,
+     "bytes": 1049
+    }
+   ]
+  },
+  "saplingdetail": {
+   "schema": [
+    [
+     "year",
+     "int64"
+    ],
+    [
+     "ru",
+     "int64"
+    ],
+    [
+     "rid",
+     "int64"
+    ],
+    [
+     "species",
+     "string"
+    ],
+    [
+     "position",
+     "int64"
+    ],
+    [
+     "n_represented",
+     "double"
+    ],
+    [
+     "dbh",
+     "double"
+    ],
+    [
+     "height",
+     "float"
+    ],
+    [
+     "age",
+     "int64"
+    ]
+   ],
+   "float32": [
+    "height"
+   ],
+   "byte_stream_split": [
+    "dbh",
+    "height"
+   ],
+   "dictionary": [
+    "year",
+    "ru",
+    "rid",
+    "species",
+    "position",
+    "n_represented",
+    "age"
+   ],
+   "sort_keys": [
+    "ru",
+    "rid",
+    "position",
+    "species",
+    "year"
+   ],
+   "distinct_ratio": {
+    "n_represented": 0.00041112500000000003,
+    "dbh": 0.7345550000000001,
+    "height": 0.7697725
+   },
+   "parts": 31,
+   "rows": 668502697,
+   "bytes": 5642392199,
+   "fingerprint": "411a20742a97155d",
+   "fingerprint_matches": true,
+   "aggregates_match": true,
+   "sqlite_aggregates": {
+    "rows": 668502697,
+    "cols": {
+     "year": {
+      "nonnull": 668502697,
+      "sum": 27691763808,
+      "min": 0,
+      "max": 86
+     },
+     "ru": {
+      "nonnull": 668502697,
+      "sum": 17902802386437,
+      "min": 0,
+      "max": 61746
+     },
+     "rid": {
+      "nonnull": 668502697,
+      "sum": 23497023673125,
+      "min": 1,
+      "max": 62001
+     },
+     "species": {
+      "nonnull": 668502697,
+      "counts": {
+       "Bene": 32660698,
+       "Pigl": 124392303,
+       "Pima": 511449696
+      }
+     },
+     "position": {
+      "nonnull": 668502697,
+      "sum": 836199621949,
+      "min": 0,
+      "max": 2499
+     },
+     "n_represented": {
+      "nonnull": 668502697,
+      "sum": 2341388618.5889425,
+      "min": 0.10943747570140888,
+      "max": 10.442460257596544
+     },
+     "dbh": {
+      "nonnull": 668502697,
+      "sum": 2245530581.4217787,
+      "min": 2.500000037252903,
+      "max": 4.70588244497776
+     },
+     "height": {
+      "nonnull": 668502697,
+      "sum": 1992634073.9728806,
+      "min": 2.125,
+      "max": 4.0
+     },
+     "age": {
+      "nonnull": 668502697,
+      "sum": 49031956832,
+      "min": 5,
+      "max": 326
+     }
+    }
+   },
+   "problems": [],
+   "part_files": [
+    {
+     "file": "part-0000.parquet",
+     "rows": 26587907,
+     "bytes": 226911332
+    },
+    {
+     "file": "part-0001.parquet",
+     "rows": 24371680,
+     "bytes": 207415300
+    },
+    {
+     "file": "part-0002.parquet",
+     "rows": 23294963,
+     "bytes": 197955835
+    },
+    {
+     "file": "part-0003.parquet",
+     "rows": 21406234,
+     "bytes": 183247105
+    },
+    {
+     "file": "part-0004.parquet",
+     "rows": 21505946,
+     "bytes": 184398898
+    },
+    {
+     "file": "part-0005.parquet",
+     "rows": 20425032,
+     "bytes": 175543282
+    },
+    {
+     "file": "part-0006.parquet",
+     "rows": 20186675,
+     "bytes": 171756717
+    },
+    {
+     "file": "part-0007.parquet",
+     "rows": 22485771,
+     "bytes": 190154325
+    },
+    {
+     "file": "part-0008.parquet",
+     "rows": 28470937,
+     "bytes": 237644411
+    },
+    {
+     "file": "part-0009.parquet",
+     "rows": 28609528,
+     "bytes": 238106277
+    },
+    {
+     "file": "part-0010.parquet",
+     "rows": 29894214,
+     "bytes": 247305675
+    },
+    {
+     "file": "part-0011.parquet",
+     "rows": 30957217,
+     "bytes": 254344603
+    },
+    {
+     "file": "part-0012.parquet",
+     "rows": 18219794,
+     "bytes": 148003447
+    },
+    {
+     "file": "part-0013.parquet",
+     "rows": 20783829,
+     "bytes": 167937310
+    },
+    {
+     "file": "part-0014.parquet",
+     "rows": 21188248,
+     "bytes": 172612243
+    },
+    {
+     "file": "part-0015.parquet",
+     "rows": 21000629,
+     "bytes": 172217349
+    },
+    {
+     "file": "part-0016.parquet",
+     "rows": 18526870,
+     "bytes": 153272309
+    },
+    {
+     "file": "part-0017.parquet",
+     "rows": 17563048,
+     "bytes": 145543236
+    },
+    {
+     "file": "part-0018.parquet",
+     "rows": 18499456,
+     "bytes": 152615297
+    },
+    {
+     "file": "part-0019.parquet",
+     "rows": 18754632,
+     "bytes": 153719723
+    },
+    {
+     "file": "part-0020.parquet",
+     "rows": 18701072,
+     "bytes": 153325913
+    },
+    {
+     "file": "part-0021.parquet",
+     "rows": 30160467,
+     "bytes": 249184121
+    },
+    {
+     "file": "part-0022.parquet",
+     "rows": 23828985,
+     "bytes": 198602429
+    },
+    {
+     "file": "part-0023.parquet",
+     "rows": 17615627,
+     "bytes": 147610484
+    },
+    {
+     "file": "part-0024.parquet",
+     "rows": 21282777,
+     "bytes": 181119397
+    },
+    {
+     "file": "part-0025.parquet",
+     "rows": 17243815,
+     "bytes": 149962997
+    },
+    {
+     "file": "part-0026.parquet",
+     "rows": 18651501,
+     "bytes": 166757410
+    },
+    {
+     "file": "part-0027.parquet",
+     "rows": 20027882,
+     "bytes": 181092510
+    },
+    {
+     "file": "part-0028.parquet",
+     "rows": 17902352,
+     "bytes": 161871810
+    },
+    {
+     "file": "part-0029.parquet",
+     "rows": 19829738,
+     "bytes": 179048225
+    },
+    {
+     "file": "part-0030.parquet",
+     "rows": 10525871,
+     "bytes": 93112229
+    }
+   ]
+  },
+  "stand": {
+   "schema": [
+    [
+     "year",
+     "int64"
+    ],
+    [
+     "ru",
+     "int64"
+    ],
+    [
+     "rid",
+     "int64"
+    ],
+    [
+     "species",
+     "string"
+    ],
+    [
+     "area_ha",
+     "double"
+    ],
+    [
+     "count_ha",
+     "double"
+    ],
+    [
+     "dbh_avg_cm",
+     "double"
+    ],
+    [
+     "height_avg_m",
+     "double"
+    ],
+    [
+     "volume_m3",
+     "double"
+    ],
+    [
+     "total_carbon_kg",
+     "double"
+    ],
+    [
+     "gwl_m3",
+     "double"
+    ],
+    [
+     "basal_area_m2",
+     "double"
+    ],
+    [
+     "NPP_kg",
+     "double"
+    ],
+    [
+     "NPPabove_kg",
+     "double"
+    ],
+    [
+     "LAI",
+     "double"
+    ],
+    [
+     "cohort_count_ha",
+     "int64"
+    ],
+    [
+     "cohort_basal_area",
+     "float"
+    ]
+   ],
+   "float32": [
+    "cohort_basal_area"
+   ],
+   "byte_stream_split": [
+    "dbh_avg_cm",
+    "height_avg_m",
+    "volume_m3",
+    "total_carbon_kg",
+    "gwl_m3",
+    "basal_area_m2",
+    "NPP_kg",
+    "NPPabove_kg",
+    "LAI",
+    "cohort_basal_area"
+   ],
+   "dictionary": [
+    "year",
+    "ru",
+    "rid",
+    "species",
+    "area_ha",
+    "count_ha",
+    "cohort_count_ha"
+   ],
+   "sort_keys": [
+    "ru",
+    "rid",
+    "species",
+    "year"
+   ],
+   "distinct_ratio": {
+    "area_ha": 2.5e-05,
+    "count_ha": 0.018237125,
+    "dbh_avg_cm": 0.799049280017134,
+    "height_avg_m": 0.7990932124729936,
+    "volume_m3": 0.7997083868251282,
+    "total_carbon_kg": 0.9162322463485464,
+    "gwl_m3": 0.769719,
+    "basal_area_m2": 0.799685916251655,
+    "NPP_kg": 0.8355695981756794,
+    "NPPabove_kg": 0.8355695981756794,
+    "LAI": 0.8361713694699966,
+    "cohort_basal_area": 0.62029825
+   },
+   "parts": 2,
+   "rows": 20693354,
+   "bytes": 1144880238,
+   "fingerprint": "dd5d9d83fbb47799",
+   "fingerprint_matches": true,
+   "aggregates_match": true,
+   "sqlite_aggregates": {
+    "rows": 20693354,
+    "cols": {
+     "year": {
+      "nonnull": 20693354,
+      "sum": 894549148,
+      "min": 0,
+      "max": 86
+     },
+     "ru": {
+      "nonnull": 20693354,
+      "sum": 639739294419,
+      "min": 0,
+      "max": 61746
+     },
+     "rid": {
+      "nonnull": 20693354,
+      "sum": 641201672026,
+      "min": 1,
+      "max": 62001
+     },
+     "species": {
+      "nonnull": 20693354,
+      "counts": {
+       "Bene": 4998688,
+       "Pigl": 5175607,
+       "Pima": 5328672,
+       "Potr": 5190387
+      }
+     },
+     "area_ha": {
+      "nonnull": 20693354,
+      "sum": 19332424.55,
+      "min": 0.01,
+      "max": 1.0
+     },
+     "count_ha": {
+      "nonnull": 20693354,
+      "sum": 9946918496.634384,
+      "min": 0,
+      "max": 5566
+     },
+     "dbh_avg_cm": {
+      "nonnull": 20693354,
+      "sum": 268221467.4211351,
+      "min": 0.0,
+      "max": 136.17532348632812
+     },
+     "height_avg_m": {
+      "nonnull": 20693354,
+      "sum": 219509265.59956896,
+      "min": 0.0,
+      "max": 44.448272705078125
+     },
+     "volume_m3": {
+      "nonnull": 20693354,
+      "sum": 762521297.9515126,
+      "min": 0.0,
+      "max": 339.4700053806348
+     },
+     "total_carbon_kg": {
+      "nonnull": 20693354,
+      "sum": 258775066128.8102,
+      "min": 0.0,
+      "max": 104186.57040959224
+     },
+     "gwl_m3": {
+      "nonnull": 20693354,
+      "sum": 1241747717.23372,
+      "min": 0.0,
+      "max": 624.1216072406803
+     },
+     "basal_area_m2": {
+      "nonnull": 20693354,
+      "sum": 106005837.79926535,
+      "min": 0.0,
+      "max": 41.49703667705788
+     },
+     "NPP_kg": {
+      "nonnull": 20693354,
+      "sum": 52183734654.42938,
+      "min": 0.0,
+      "max": 20451.640936200347
+     },
+     "NPPabove_kg": {
+      "nonnull": 20693354,
+      "sum": 24563924762.599663,
+      "min": 0.0,
+      "max": 11228.405929134506
+     },
+     "LAI": {
+      "nonnull": 20693354,
+      "sum": 10422737.579526456,
+      "min": 0.0,
+      "max": 2.864444791603088
+     },
+     "cohort_count_ha": {
+      "nonnull": 20693354,
+      "sum": 8850180608,
+      "min": 0,
+      "max": 2298
+     },
+     "cohort_basal_area": {
+      "nonnull": 20693354,
+      "sum": 1250824.044483647,
+      "min": 0.0,
+      "max": 4.719418525695801
+     }
+    }
+   },
+   "problems": [],
+   "part_files": [
+    {
+     "file": "part-0000.parquet",
+     "rows": 16346307,
+     "bytes": 913862005
+    },
+    {
+     "file": "part-0001.parquet",
+     "rows": 4347047,
+     "bytes": 231018233
+    }
+   ]
+  },
+  "water": {
+   "schema": [
+    [
+     "year",
+     "int64"
+    ],
+    [
+     "ru",
+     "int64"
+    ],
+    [
+     "rid",
+     "int64"
+    ],
+    [
+     "stocked_area",
+     "double"
+    ],
+    [
+     "stockable_area",
+     "double"
+    ],
+    [
+     "precipitation_mm",
+     "double"
+    ],
+    [
+     "mean_annual_temp",
+     "double"
+    ],
+    [
+     "et_mm",
+     "double"
+    ],
+    [
+     "excess_mm",
+     "double"
+    ],
+    [
+     "snowcover_days",
+     "double"
+    ],
+    [
+     "total_radiation",
+     "double"
+    ],
+    [
+     "radiation_snowcover",
+     "double"
+    ],
+    [
+     "effective_lai",
+     "double"
+    ],
+    [
+     "mean_swc_mm",
+     "double"
+    ],
+    [
+     "mean_swc_gs_mm",
+     "double"
+    ],
+    [
+     "maxDepthFrozen",
+     "double"
+    ],
+    [
+     "maxDepthThawed",
+     "double"
+    ],
+    [
+     "maxSnowCover",
+     "double"
+    ],
+    [
+     "SOLLayer",
+     "double"
+    ],
+    [
+     "mossLayer",
+     "double"
+    ]
+   ],
+   "float32": [],
+   "byte_stream_split": [
+    "stocked_area",
+    "et_mm",
+    "excess_mm",
+    "effective_lai",
+    "mean_swc_mm",
+    "mean_swc_gs_mm",
+    "maxDepthFrozen",
+    "maxSnowCover",
+    "SOLLayer",
+    "mossLayer"
+   ],
+   "dictionary": [
+    "year",
+    "ru",
+    "rid",
+    "stockable_area",
+    "precipitation_mm",
+    "mean_annual_temp",
+    "snowcover_days",
+    "total_radiation",
+    "radiation_snowcover",
+    "maxDepthThawed"
+   ],
+   "sort_keys": [
+    "ru",
+    "rid",
+    "year"
+   ],
+   "distinct_ratio": {
+    "stocked_area": 0.24094842535609406,
+    "stockable_area": 5.116496861854437e-05,
+    "precipitation_mm": 0.00932847327997265,
+    "mean_annual_temp": 0.011390395510894982,
+    "et_mm": 0.9999536250000001,
+    "excess_mm": 0.8599972747144227,
+    "snowcover_days": 5.5460962446044046e-05,
+    "total_radiation": 0.011190282933738728,
+    "radiation_snowcover": 0.03110483647071573,
+    "effective_lai": 0.9175846648442222,
+    "mean_swc_mm": 0.9999975,
+    "mean_swc_gs_mm": 0.99999525,
+    "maxDepthFrozen": 0.5443809396067244,
+    "maxDepthThawed": 0.01017263158384771,
+    "maxSnowCover": 0.9588185250815063,
+    "SOLLayer": 0.9999836051553503,
+    "mossLayer": 0.8703664684216471
+   },
+   "parts": 1,
+   "rows": 5310328,
+   "bytes": 328558684,
+   "fingerprint": "4e4ca5806a95878b",
+   "fingerprint_matches": true,
+   "aggregates_match": true,
+   "sqlite_aggregates": {
+    "rows": 5310328,
+    "cols": {
+     "year": {
+      "nonnull": 5310328,
+      "sum": 230999268,
+      "min": 1,
+      "max": 86
+     },
+     "ru": {
+      "nonnull": 5310328,
+      "sum": 163943101180,
+      "min": -1,
+      "max": 61746
+     },
+     "rid": {
+      "nonnull": 5310328,
+      "sum": 164765325766,
+      "min": -1,
+      "max": 62001
+     },
+     "stocked_area": {
+      "nonnull": 5310328,
+      "sum": 4410916.909555097,
+      "min": 0.0,
+      "max": 1.0
+     },
+     "stockable_area": {
+      "nonnull": 5310328,
+      "sum": 4945734.55546148,
+      "min": 0.01,
+      "max": 1.0
+     },
+     "precipitation_mm": {
+      "nonnull": 5310328,
+      "sum": 2472916392.346144,
+      "min": 298.2,
+      "max": 738.34
+     },
+     "mean_annual_temp": {
+      "nonnull": 5310328,
+      "sum": 6687851.438337607,
+      "min": -4.560637534246578,
+      "max": 4.659406739726028
+     },
+     "et_mm": {
+      "nonnull": 5310328,
+      "sum": 1501076584.7611687,
+      "min": -31.749661834195525,
+      "max": 570.0854379864742
+     },
+     "excess_mm": {
+      "nonnull": 5310328,
+      "sum": 323110550.9205775,
+      "min": 0.0,
+      "max": 790.6531415301617
+     },
+     "snowcover_days": {
+      "nonnull": 5310328,
+      "sum": 1027682462.1700164,
+      "min": 145,
+      "max": 252
+     },
+     "total_radiation": {
+      "nonnull": 5310328,
+      "sum": 27600249321.907505,
+      "min": 4561.929999999994,
+      "max": 5823.619999999996
+     },
+     "radiation_snowcover": {
+      "nonnull": 5310328,
+      "sum": 9050220649.264832,
+      "min": 926.93,
+      "max": 2989.5300000000007
+     },
+     "effective_lai": {
+      "nonnull": 5310328,
+      "sum": 10871594.527339844,
+      "min": 1.0,
+      "max": 3.5589984961748127
+     },
+     "mean_swc_mm": {
+      "nonnull": 5310328,
+      "sum": 732892921.8855501,
+      "min": 0.027806887392094585,
+      "max": 445.04271350469094
+     },
+     "mean_swc_gs_mm": {
+      "nonnull": 5310328,
+      "sum": 849897498.9725225,
+      "min": 0.01294936801253751,
+      "max": 471.7205761100063
+     },
+     "maxDepthFrozen": {
+      "nonnull": 5310328,
+      "sum": 9770213.140301371,
+      "min": 0.34715951199344713,
+      "max": 2.0
+     },
+     "maxDepthThawed": {
+      "nonnull": 5310328,
+      "sum": 10574840.793577868,
+      "min": 0.0,
+      "max": 2.0
+     },
+     "maxSnowCover": {
+      "nonnull": 5310328,
+      "sum": 2869465.7759540626,
+      "min": 0.18328353871862268,
+      "max": 1.7194501886618918
+     },
+     "SOLLayer": {
+      "nonnull": 5310328,
+      "sum": 250266.10972272218,
+      "min": 0.006110547925060836,
+      "max": 0.20598389534247225
+     },
+     "mossLayer": {
+      "nonnull": 5310328,
+      "sum": 66307.52700013059,
+      "min": 3.225806451612903e-06,
+      "max": 0.10964975692314101
+     }
+    }
+   },
+   "problems": [],
+   "part_files": [
+    {
+     "file": "part-0000.parquet",
+     "rows": 5310328,
+     "bytes": 328558684
+    }
+   ]
+  }
+ },
+ "files": {
+  "archive": "files.tar.zst",
+  "tar_bytes": 163010560,
+  "count": 130,
+  "list": [
+   {
+    "path": ".complete",
+    "bytes": 0,
+    "mtime": 1795909961,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "path": "crownkill/crownkill_10_54.txt",
+    "bytes": 168035,
+    "mtime": 1795906046,
+    "sha256": "24fd499db692348841d2a9edd23d8be820ad199a2b72d4ae1b1a416e8c6c916a"
+   },
+   {
+    "path": "crownkill/crownkill_11_54.txt",
+    "bytes": 129839,
+    "mtime": 1795906047,
+    "sha256": "4eed8bcb26e7648540ef5132f845ec810af04b47bb31fc55da0dec61d3816cfe"
+   },
+   {
+    "path": "crownkill/crownkill_12_54.txt",
+    "bytes": 127761,
+    "mtime": 1795906047,
+    "sha256": "b166c50c6d658a72516def801c7592048539b6c803636bb93e4f3aa5171dec2b"
+   },
+   {
+    "path": "crownkill/crownkill_13_55.txt",
+    "bytes": 135717,
+    "mtime": 1795906176,
+    "sha256": "74843f4c6c140005fb23d3051df8964d5f362ffde30a2e134b2317a67385e6fc"
+   },
+   {
+    "path": "crownkill/crownkill_14_62.txt",
+    "bytes": 152151,
+    "mtime": 1795907052,
+    "sha256": "ef896f920bdfc9d717daa673e8bd0d4bb764c56145d29d0467007e80c72d3ea8"
+   },
+   {
+    "path": "crownkill/crownkill_15_65.txt",
+    "bytes": 154218,
+    "mtime": 1795907411,
+    "sha256": "afe3ae7c182eb0904a0f8f4fdfb4132c7113b660c776826493e1988e158c1497"
+   },
+   {
+    "path": "crownkill/crownkill_16_71.txt",
+    "bytes": 156272,
+    "mtime": 1795908127,
+    "sha256": "298dd3bfba8173877f5d2a06ce3246985579d2e23186b1ed686c5e15478c2da1"
+   },
+   {
+    "path": "crownkill/crownkill_17_72.txt",
+    "bytes": 195235,
+    "mtime": 1795908257,
+    "sha256": "5b4b8ef15716b78c854de0f9af94cbe12804650c46ed248ce1ddb34e0eb12e0f"
+   },
+   {
+    "path": "crownkill/crownkill_18_76.txt",
+    "bytes": 132135,
+    "mtime": 1795908722,
+    "sha256": "74257bdd54687f82a8e31713798578f1c6e8351382591d7c3488e6983829bdb5"
+   },
+   {
+    "path": "crownkill/crownkill_19_83.txt",
+    "bytes": 131396,
+    "mtime": 1795909571,
+    "sha256": "884498ac013630d83d51ab68a265333dbf5f60051b5dfe363f78ba31cd6e6f96"
+   },
+   {
+    "path": "crownkill/crownkill_1_2.txt",
+    "bytes": 221261,
+    "mtime": 1795899968,
+    "sha256": "c22f0d52d789523b9c0ddb7b3674c914e07671594e2c1610281c54181aa90953"
+   },
+   {
+    "path": "crownkill/crownkill_20_84.txt",
+    "bytes": 126640,
+    "mtime": 1795909690,
+    "sha256": "2d264327396b976e161ba58399458571b887d644b553e10dbd30f4e96d313353"
+   },
+   {
+    "path": "crownkill/crownkill_21_84.txt",
+    "bytes": 157733,
+    "mtime": 1795909694,
+    "sha256": "5d1ef3c2bac6b84087068f68b148a1302729fee1eafe3f1969eae66575b84c24"
+   },
+   {
+    "path": "crownkill/crownkill_2_4.txt",
+    "bytes": 152422,
+    "mtime": 1795900191,
+    "sha256": "876fb5dbf976887ab5353cdc607742d134f0796f3c95d875a33fe612ab240ee7"
+   },
+   {
+    "path": "crownkill/crownkill_3_13.txt",
+    "bytes": 152798,
+    "mtime": 1795901171,
+    "sha256": "8c2a7b40efe3c408c2509123480d35fd7e29f6db48280406a7110ee54f1c145a"
+   },
+   {
+    "path": "crownkill/crownkill_4_16.txt",
+    "bytes": 145811,
+    "mtime": 1795901503,
+    "sha256": "3b25960070e00ac9bf2a4b58da06f575eed091e598a27ac88e7df32727f59fd2"
+   },
+   {
+    "path": "crownkill/crownkill_5_19.txt",
+    "bytes": 132739,
+    "mtime": 1795901848,
+    "sha256": "335f3b554146eb3d15d7b850666bad5ae89d854791fe0662df1144ffb45a8d94"
+   },
+   {
+    "path": "crownkill/crownkill_6_21.txt",
+    "bytes": 143827,
+    "mtime": 1795902086,
+    "sha256": "6c6b2c3e4be8b1dd1897ddf15ad25c7f7fe5518792f98e3c1ea7e8cc3d0af0f4"
+   },
+   {
+    "path": "crownkill/crownkill_7_22.txt",
+    "bytes": 141878,
+    "mtime": 1795902195,
+    "sha256": "f7dbee4bde1db3bd5e7d94e230b27df5fe91a983a9665874f801de4724a30bbd"
+   },
+   {
+    "path": "crownkill/crownkill_8_34.txt",
+    "bytes": 142071,
+    "mtime": 1795903594,
+    "sha256": "2b68ef11751d5f65f18b7beb8716008bdbdf7220fcd413ddeac467f37c949bd6"
+   },
+   {
+    "path": "crownkill/crownkill_9_48.txt",
+    "bytes": 134889,
+    "mtime": 1795905269,
+    "sha256": "622ef32a8ff35fe2683588761ae2d235b5b4372c1c96ecc0d99013371fc19d6b"
+   },
+   {
+    "path": "kbdi/kbdi_1.txt",
+    "bytes": 613789,
+    "mtime": 1795899872,
+    "sha256": "b4cb5a85614f47bb4b5cab8637caf25d73ae7bc0986d809ae029a13de7f74858"
+   },
+   {
+    "path": "kbdi/kbdi_10.txt",
+    "bytes": 613710,
+    "mtime": 1795900853,
+    "sha256": "90557eed37ab7206bb1908df9b5f6e7ad147aa50643b76e26a33dc54349affd4"
+   },
+   {
+    "path": "kbdi/kbdi_11.txt",
+    "bytes": 613859,
+    "mtime": 1795900958,
+    "sha256": "e292dd1b3fd602a838f1f17ad7bbafd226e4c9c5589e6c9a4591224c95eff333"
+   },
+   {
+    "path": "kbdi/kbdi_12.txt",
+    "bytes": 613847,
+    "mtime": 1795901077,
+    "sha256": "271867da70dfb0330c4b0c45ca3308c5843fe85a48812ded1f2b6ccce203d2a2"
+   },
+   {
+    "path": "kbdi/kbdi_13.txt",
+    "bytes": 613800,
+    "mtime": 1795901199,
+    "sha256": "3a77cc37134fc4002c88ebaf293da6cc132864497b88762efc539ee7b0a097fa"
+   },
+   {
+    "path": "kbdi/kbdi_14.txt",
+    "bytes": 613791,
+    "mtime": 1795901311,
+    "sha256": "db21a6e8a24b3235cb547509edd618a68be563441022eba9b96f2d2fcbb2653e"
+   },
+   {
+    "path": "kbdi/kbdi_15.txt",
+    "bytes": 613664,
+    "mtime": 1795901428,
+    "sha256": "8d8516850990d96431d033e05da1a57c5528238f2928269430c711eb3d5373f1"
+   },
+   {
+    "path": "kbdi/kbdi_16.txt",
+    "bytes": 613220,
+    "mtime": 1795901531,
+    "sha256": "8268be0835c67a72963c28aa6ee4369cc8c8376e601033acf4c87ee7e9ef1a36"
+   },
+   {
+    "path": "kbdi/kbdi_17.txt",
+    "bytes": 613724,
+    "mtime": 1795901634,
+    "sha256": "b184bfcf0d71f1886e69a33a1953c7e2a664b46c399dd50ba818a2e6533571c8"
+   },
+   {
+    "path": "kbdi/kbdi_18.txt",
+    "bytes": 613680,
+    "mtime": 1795901754,
+    "sha256": "d93397e94987b66773239908e79a0ffc158b4d04313e0ca757ab50df24ed8fd7"
+   },
+   {
+    "path": "kbdi/kbdi_19.txt",
+    "bytes": 613591,
+    "mtime": 1795901876,
+    "sha256": "908d6daa6742875bedb2c02a3dbfe8be46ca1f1bd93cbcbce933e51bf6e74552"
+   },
+   {
+    "path": "kbdi/kbdi_2.txt",
+    "bytes": 613658,
+    "mtime": 1795899995,
+    "sha256": "93fb88b6b842ce01c802cde4eeb219467adc393f57c6d9ba3c9bfd490dfd15b3"
+   },
+   {
+    "path": "kbdi/kbdi_20.txt",
+    "bytes": 613758,
+    "mtime": 1795901996,
+    "sha256": "5c3cf77a3308922490e89ab6c0359b2ca606a49a368282acd58dbc48d7fcb5d5"
+   },
+   {
+    "path": "kbdi/kbdi_21.txt",
+    "bytes": 613585,
+    "mtime": 1795902113,
+    "sha256": "e4f7e31321695be6c50649ed1968675b35ccc7fdb74c3faec56dddda6dcdbb9c"
+   },
+   {
+    "path": "kbdi/kbdi_22.txt",
+    "bytes": 613535,
+    "mtime": 1795902222,
+    "sha256": "7368276bf045d46458473d4a247c976f452aac858314accb7b78bb0d14f6b5f0"
+   },
+   {
+    "path": "kbdi/kbdi_23.txt",
+    "bytes": 613856,
+    "mtime": 1795902335,
+    "sha256": "fb7650d7763426bb33e4e24990900bb741ff932a873383f16b6bbecb645c643a"
+   },
+   {
+    "path": "kbdi/kbdi_24.txt",
+    "bytes": 613590,
+    "mtime": 1795902453,
+    "sha256": "58e97e41aa6ae01a6fc507276dfbee78a9a29a6da8436c8b3e858bba0fcfd363"
+   },
+   {
+    "path": "kbdi/kbdi_25.txt",
+    "bytes": 613775,
+    "mtime": 1795902571,
+    "sha256": "dbcfcc84bc67217af42b28c5e9a45228303e0c9a1f1d185bb5e567c3f2d9b874"
+   },
+   {
+    "path": "kbdi/kbdi_26.txt",
+    "bytes": 613722,
+    "mtime": 1795902690,
+    "sha256": "9652582bdf57c5be840c38902ef9f8cd44085308e7655e272aa38c149cc5e95e"
+   },
+   {
+    "path": "kbdi/kbdi_27.txt",
+    "bytes": 613793,
+    "mtime": 1795902801,
+    "sha256": "665d3973140176de9e5acced00c9d9b71286e508d8716be3c41aa1b3359545b5"
+   },
+   {
+    "path": "kbdi/kbdi_28.txt",
+    "bytes": 613670,
+    "mtime": 1795902918,
+    "sha256": "a769340b4b04324a5e650af72a81ee26dd1c8fde8cad9cfea03620688f2237c0"
+   },
+   {
+    "path": "kbdi/kbdi_29.txt",
+    "bytes": 613798,
+    "mtime": 1795903029,
+    "sha256": "98c9395647d5aa7400992ae308db83e7613864441d564d83b66f3fa7ecf42fcf"
+   },
+   {
+    "path": "kbdi/kbdi_3.txt",
+    "bytes": 613794,
+    "mtime": 1795900106,
+    "sha256": "380295fd4f9c7ffa5a0e50d6d1acf1f61d1d3a5b2b6fde85d03e9c38a037eabc"
+   },
+   {
+    "path": "kbdi/kbdi_30.txt",
+    "bytes": 613766,
+    "mtime": 1795903144,
+    "sha256": "fba5e3fff54f00839ff6504124ed12d277bdc3f12dd98a0ade8231db65cc5e6b"
+   },
+   {
+    "path": "kbdi/kbdi_31.txt",
+    "bytes": 613690,
+    "mtime": 1795903261,
+    "sha256": "3bd674f767c941bad985dbed99f2509ceaaf51840b9b3a7ca1f65f29f68d64e9"
+   },
+   {
+    "path": "kbdi/kbdi_32.txt",
+    "bytes": 614052,
+    "mtime": 1795903376,
+    "sha256": "91190fbd4e10388ddaf46f85a03ce07eb7e232c3f3e46bd7e32b85d955e3e723"
+   },
+   {
+    "path": "kbdi/kbdi_33.txt",
+    "bytes": 613735,
+    "mtime": 1795903496,
+    "sha256": "24ff9d7d69744d77c4b49ac3e92daec4d19d3fbb44958fb60dae18d90496d246"
+   },
+   {
+    "path": "kbdi/kbdi_34.txt",
+    "bytes": 613643,
+    "mtime": 1795903624,
+    "sha256": "135a857a1dbf47ea0beb34817e7fb499f2332a9eeb0682f4361a3896d6d3f1f8"
+   },
+   {
+    "path": "kbdi/kbdi_35.txt",
+    "bytes": 613797,
+    "mtime": 1795903743,
+    "sha256": "b709a2c747b7d1790aa58935b5bede533e8e0cf8442439e24eaca48d040fd618"
+   },
+   {
+    "path": "kbdi/kbdi_36.txt",
+    "bytes": 613804,
+    "mtime": 1795903866,
+    "sha256": "72e63be2c93e8f2fe5f74fc6defa574a9eb6e8fe2e617cb57e247b8a35aacfe9"
+   },
+   {
+    "path": "kbdi/kbdi_37.txt",
+    "bytes": 613766,
+    "mtime": 1795903989,
+    "sha256": "40794a99724dd2966e223acd3eab2a32bbc5b72f4a49a1bc710fe3d30d1e2915"
+   },
+   {
+    "path": "kbdi/kbdi_38.txt",
+    "bytes": 613652,
+    "mtime": 1795904112,
+    "sha256": "e5115764cd78007a3c8b96251435d968cec0af395f65df2cc7c5e231e908406c"
+   },
+   {
+    "path": "kbdi/kbdi_39.txt",
+    "bytes": 613691,
+    "mtime": 1795904238,
+    "sha256": "af8eeee8651a337f0cbc0c4309f600dce416fe4abbb84bad95d6a629ef91f576"
+   },
+   {
+    "path": "kbdi/kbdi_4.txt",
+    "bytes": 613657,
+    "mtime": 1795900217,
+    "sha256": "ae103f5efc45bb97ebd7690e3d3d9bddb5815ee322cc767dc73f209516566bde"
+   },
+   {
+    "path": "kbdi/kbdi_40.txt",
+    "bytes": 613740,
+    "mtime": 1795904354,
+    "sha256": "2807531d46abaa6483fcf1d9466d77bb4d069ecbcb93376c7fa5a8972652908b"
+   },
+   {
+    "path": "kbdi/kbdi_41.txt",
+    "bytes": 613907,
+    "mtime": 1795904468,
+    "sha256": "9683a2c794d4bc7a539a5f2d57f5ebc9c96e607488fe60c7762c54733a55c18a"
+   },
+   {
+    "path": "kbdi/kbdi_42.txt",
+    "bytes": 613623,
+    "mtime": 1795904587,
+    "sha256": "06a4beadd8967d12f767cb995c3fed176f42337692ca7686bff670bf2994896c"
+   },
+   {
+    "path": "kbdi/kbdi_43.txt",
+    "bytes": 613925,
+    "mtime": 1795904696,
+    "sha256": "2d9fc72bd3a56aa8f5c571de28af175337328f3e61b56ed0a5cbe29aae1b1e23"
+   },
+   {
+    "path": "kbdi/kbdi_44.txt",
+    "bytes": 613766,
+    "mtime": 1795904806,
+    "sha256": "0ebf5a64ead4e2942cdfd3ffbebd427ad7a132aace8e03966b1e82038224df54"
+   },
+   {
+    "path": "kbdi/kbdi_45.txt",
+    "bytes": 613848,
+    "mtime": 1795904934,
+    "sha256": "bdd90717da014177654807190f16ee752d457ffe43a695f0094bb73d774fb4a7"
+   },
+   {
+    "path": "kbdi/kbdi_46.txt",
+    "bytes": 613748,
+    "mtime": 1795905059,
+    "sha256": "f3095f36e353e2db7e41420402ca41c4cdf20708a4b484e4a3d178d470f72b04"
+   },
+   {
+    "path": "kbdi/kbdi_47.txt",
+    "bytes": 613681,
+    "mtime": 1795905195,
+    "sha256": "d4b5a6a512a240a7154fb6591f823c4b686005c8116eff608cc08140b82b9ce9"
+   },
+   {
+    "path": "kbdi/kbdi_48.txt",
+    "bytes": 613674,
+    "mtime": 1795905305,
+    "sha256": "c72718e90904e9dd8f3b5a048cc414192889f2db97207b88337bcabfda28845d"
+   },
+   {
+    "path": "kbdi/kbdi_49.txt",
+    "bytes": 613690,
+    "mtime": 1795905441,
+    "sha256": "5a202092950cbe1a664c305f07928f6ab3ca0dd18e6925b5d9cf53ff2f9b4fbc"
+   },
+   {
+    "path": "kbdi/kbdi_5.txt",
+    "bytes": 613963,
+    "mtime": 1795900322,
+    "sha256": "4ee4d19f1f8225666432bcde53b120fbd131bdf9984306c6c5646419144bf11e"
+   },
+   {
+    "path": "kbdi/kbdi_50.txt",
+    "bytes": 613752,
+    "mtime": 1795905554,
+    "sha256": "3f03b4b30e6d0a0166f34265366d9ed5af0a94949d866032625f456efafd47f3"
+   },
+   {
+    "path": "kbdi/kbdi_51.txt",
+    "bytes": 613685,
+    "mtime": 1795905707,
+    "sha256": "5b157043ecb7602cf8359d06f91a69fdb3d39d10a97b311b003491c456a76181"
+   },
+   {
+    "path": "kbdi/kbdi_52.txt",
+    "bytes": 613442,
+    "mtime": 1795905827,
+    "sha256": "089e9a76949d2a66424c4e54ecb691d0c031227d3430b055e4890e4e7dc77408"
+   },
+   {
+    "path": "kbdi/kbdi_53.txt",
+    "bytes": 613759,
+    "mtime": 1795905951,
+    "sha256": "be9e096191796810bdb8358489930085be59e0368f8ac63f2d5ca986557c05e5"
+   },
+   {
+    "path": "kbdi/kbdi_54.txt",
+    "bytes": 613843,
+    "mtime": 1795906078,
+    "sha256": "ff77e6845eb29fca7334508a1fee4cc3a8d2b6fca5d266de6f58f61f16206ee8"
+   },
+   {
+    "path": "kbdi/kbdi_55.txt",
+    "bytes": 613684,
+    "mtime": 1795906206,
+    "sha256": "cff8facbc10df7bf0dc798914c7a6f579d0dd2de09f3074fd562c79ee638e606"
+   },
+   {
+    "path": "kbdi/kbdi_56.txt",
+    "bytes": 613646,
+    "mtime": 1795906328,
+    "sha256": "8ba157cb3841e4f3d0e202385ac0be8f1d97bab6bac76c02d9b47ae82155969a"
+   },
+   {
+    "path": "kbdi/kbdi_57.txt",
+    "bytes": 613687,
+    "mtime": 1795906456,
+    "sha256": "aa07a4ff83a357e5b3a24c4f897ef22bedd41acbedeb3560d1a928ba925fdb18"
+   },
+   {
+    "path": "kbdi/kbdi_58.txt",
+    "bytes": 613680,
+    "mtime": 1795906580,
+    "sha256": "ef4991bc42c467a24794b8b419683df882ff3aa9d9b5c330a2b6e6d8428cf0e4"
+   },
+   {
+    "path": "kbdi/kbdi_59.txt",
+    "bytes": 613814,
+    "mtime": 1795906711,
+    "sha256": "0476b01df54850142d9134a42839de6906970ee22ab2921c6169a6367064667d"
+   },
+   {
+    "path": "kbdi/kbdi_6.txt",
+    "bytes": 613621,
+    "mtime": 1795900424,
+    "sha256": "4af1865db55f99fbd119b28f2b3b3ccfda5b600cc8fd23685eb4959ed7017608"
+   },
+   {
+    "path": "kbdi/kbdi_60.txt",
+    "bytes": 613724,
+    "mtime": 1795906837,
+    "sha256": "7e4c670cf64a1a60709ff21f0f782cbeb43c633fbeff36762478f1822fccdb71"
+   },
+   {
+    "path": "kbdi/kbdi_61.txt",
+    "bytes": 613838,
+    "mtime": 1795906947,
+    "sha256": "1eb27c643bb1a6002f94e0fc06817e525bd17cbb066bffd1e99880174018c824"
+   },
+   {
+    "path": "kbdi/kbdi_62.txt",
+    "bytes": 613930,
+    "mtime": 1795907077,
+    "sha256": "ebe6ce12dae730f978d9821112a19f04d3e3cdfc863320edc691b6172403177e"
+   },
+   {
+    "path": "kbdi/kbdi_63.txt",
+    "bytes": 613690,
+    "mtime": 1795907199,
+    "sha256": "4957a8413560287ab81c4808a85abd00a3979465a77c4f55b300be2e1716dc42"
+   },
+   {
+    "path": "kbdi/kbdi_64.txt",
+    "bytes": 613809,
+    "mtime": 1795907315,
+    "sha256": "94246c118b0524e21d932f887acf72b40db438e09ac76b2f9fd7ade38a79600a"
+   },
+   {
+    "path": "kbdi/kbdi_65.txt",
+    "bytes": 613727,
+    "mtime": 1795907435,
+    "sha256": "4f0a09d662822cae085342048d8b1566783f35735a42af50dfc801a278704b7e"
+   },
+   {
+    "path": "kbdi/kbdi_66.txt",
+    "bytes": 613804,
+    "mtime": 1795907553,
+    "sha256": "43b1f6cb4003f29deb946b8d7d642da0dc78093deeec4870787736e63acef616"
+   },
+   {
+    "path": "kbdi/kbdi_67.txt",
+    "bytes": 613685,
+    "mtime": 1795907675,
+    "sha256": "6beb040caf2f5349e36413260dd05ca06ee3c0e18b8a4e406b1c100e2595ae26"
+   },
+   {
+    "path": "kbdi/kbdi_68.txt",
+    "bytes": 613687,
+    "mtime": 1795907796,
+    "sha256": "bff09a35638ee054ccc432d5d7ab15e4d8e8d5afdc793ec9550ad65ebb9983da"
+   },
+   {
+    "path": "kbdi/kbdi_69.txt",
+    "bytes": 613600,
+    "mtime": 1795907921,
+    "sha256": "d5fc064fd60f93e356a516a48c4f7eb2167d08f904cbc0b24a22d096f1c8264d"
+   },
+   {
+    "path": "kbdi/kbdi_7.txt",
+    "bytes": 613714,
+    "mtime": 1795900534,
+    "sha256": "87e24d9ef26a655231c69f373e7e1e435df7b6bb4f935ad7ac7751ee0a7454ec"
+   },
+   {
+    "path": "kbdi/kbdi_70.txt",
+    "bytes": 613663,
+    "mtime": 1795908033,
+    "sha256": "70ab97bc73f16c349ecb4248cc2b0d9533a4ec07c6042b7c8f21ea67c495a5f6"
+   },
+   {
+    "path": "kbdi/kbdi_71.txt",
+    "bytes": 613892,
+    "mtime": 1795908153,
+    "sha256": "dab88901c75501b18e672aca18540df2fbeb3af92716b064560724a4e244e2e8"
+   },
+   {
+    "path": "kbdi/kbdi_72.txt",
+    "bytes": 613728,
+    "mtime": 1795908279,
+    "sha256": "969d0ffa0038542cf322ef09b25728aaf5f4f98c20ac02cdbee6485faea0722e"
+   },
+   {
+    "path": "kbdi/kbdi_73.txt",
+    "bytes": 613804,
+    "mtime": 1795908393,
+    "sha256": "96f46e5bf766a42027118fe892f60e4fe85b95f55605cd35671d955deb66cdb5"
+   },
+   {
+    "path": "kbdi/kbdi_74.txt",
+    "bytes": 613855,
+    "mtime": 1795908505,
+    "sha256": "eee494492769c53610de897ae1eb84c83954c84a1cbc4d020ffb08f9dfb4b309"
+   },
+   {
+    "path": "kbdi/kbdi_75.txt",
+    "bytes": 613047,
+    "mtime": 1795908626,
+    "sha256": "648ba04f47289c83d2a65524581554cfc870f90a1c7a04aa288df287b197a24b"
+   },
+   {
+    "path": "kbdi/kbdi_76.txt",
+    "bytes": 613800,
+    "mtime": 1795908746,
+    "sha256": "da7e7ed0dc0966ad59321c408fcddc34c8f21660e6153a3e2ee3e0015293f222"
+   },
+   {
+    "path": "kbdi/kbdi_77.txt",
+    "bytes": 613807,
+    "mtime": 1795908873,
+    "sha256": "1c7bca77a84244f443980c9c24232b540b9c8dae643af8503fa481839e2ba3b8"
+   },
+   {
+    "path": "kbdi/kbdi_78.txt",
+    "bytes": 613782,
+    "mtime": 1795908996,
+    "sha256": "2111e36dcdf04991d2bb20dde4f05115f1dcefcb92fcc488ea555b25a14519cc"
+   },
+   {
+    "path": "kbdi/kbdi_79.txt",
+    "bytes": 613734,
+    "mtime": 1795909121,
+    "sha256": "7036e6d039a8a6bf5fbe1224ae0fa89ccce70b9c0065b6377ae719f6d5aa479b"
+   },
+   {
+    "path": "kbdi/kbdi_8.txt",
+    "bytes": 613816,
+    "mtime": 1795900644,
+    "sha256": "d10690742f8b6af2b3cc600a91565f1d54835899a38ec7d2311c4e9af4d7e9fa"
+   },
+   {
+    "path": "kbdi/kbdi_80.txt",
+    "bytes": 613725,
+    "mtime": 1795909243,
+    "sha256": "6c822c112973e21d6f29d3332d6cf2aaebccd286113074fb3f83e879f25cef2a"
+   },
+   {
+    "path": "kbdi/kbdi_81.txt",
+    "bytes": 613741,
+    "mtime": 1795909359,
+    "sha256": "a8a7e856d00053fd4a89941c435a7bdad2436086ccce442bd36fe7dd316756ae"
+   },
+   {
+    "path": "kbdi/kbdi_82.txt",
+    "bytes": 613751,
+    "mtime": 1795909472,
+    "sha256": "aff61d9da64c35ce3765cbcbbedfb899bc5ef7674a61bafd1e1c5c3359d1a11d"
+   },
+   {
+    "path": "kbdi/kbdi_83.txt",
+    "bytes": 613902,
+    "mtime": 1795909595,
+    "sha256": "ba9184e42bfa77f8282bfdc940d928f1c901ce8662907d0c159aa93480959d1f"
+   },
+   {
+    "path": "kbdi/kbdi_84.txt",
+    "bytes": 613811,
+    "mtime": 1795909718,
+    "sha256": "0f0602d4fbb6163874573b19ac32dc58f905ce3ebf74637496f3566f53a2aa37"
+   },
+   {
+    "path": "kbdi/kbdi_85.txt",
+    "bytes": 613720,
+    "mtime": 1795909838,
+    "sha256": "8e01f52d5fc32be38955b1a65af82eb38e5cf657d0da59291d22f9dcd58cf7a8"
+   },
+   {
+    "path": "kbdi/kbdi_86.txt",
+    "bytes": 613581,
+    "mtime": 1795909956,
+    "sha256": "333b4f6828c31fa280f69ac7dd35f46be77f87b2c33916da37b053fc189c633b"
+   },
+   {
+    "path": "kbdi/kbdi_9.txt",
+    "bytes": 613702,
+    "mtime": 1795900745,
+    "sha256": "95cff857e52e8c2d771e8f400341778bd3007678b7563c77d7c59b45b4c52da1"
+   },
+   {
+    "path": "log/log.txt",
+    "bytes": 104330312,
+    "mtime": 1795909958,
+    "sha256": "62656b23d928025211a6c72ea78512b6e73fd94ade0bfadcd1fad4a92b3661c9"
+   },
+   {
+    "path": "nFire/nFire_1.asc",
+    "bytes": 126613,
+    "mtime": 1795899968,
+    "sha256": "1252d0605f001274cf659f92ad0da29abe1f006c1d024db6830c1cf905e83e5a"
+   },
+   {
+    "path": "nFire/nFire_10.asc",
+    "bytes": 126613,
+    "mtime": 1795906046,
+    "sha256": "aaa274980f448cb062d92e74074dfddfd540083bf4d69de2041b1d74564a399a"
+   },
+   {
+    "path": "nFire/nFire_11.asc",
+    "bytes": 126613,
+    "mtime": 1795906047,
+    "sha256": "a49ded6992d79e9ae3d76e388fb80be74357f0bda0aaabc40e7a2f6cc05fff29"
+   },
+   {
+    "path": "nFire/nFire_12.asc",
+    "bytes": 126613,
+    "mtime": 1795906047,
+    "sha256": "ec5d7aa36404ad06f33f5c6b1eab58269eb48a733fdbb8884f79610a09db5d51"
+   },
+   {
+    "path": "nFire/nFire_13.asc",
+    "bytes": 126613,
+    "mtime": 1795906176,
+    "sha256": "8ba7fe2fb86af856825e806078c6166003916ceb4260c4bdf841eda2c41bc5d0"
+   },
+   {
+    "path": "nFire/nFire_14.asc",
+    "bytes": 126613,
+    "mtime": 1795907052,
+    "sha256": "3bfeef3d9269e3f4c190557f0afc99262e65439d94d0fe38e02bfce6ef97a429"
+   },
+   {
+    "path": "nFire/nFire_15.asc",
+    "bytes": 126613,
+    "mtime": 1795907411,
+    "sha256": "b497a92e17637a111344d17d403a2860bf4c4dc8891efb448201dce739026e96"
+   },
+   {
+    "path": "nFire/nFire_16.asc",
+    "bytes": 126613,
+    "mtime": 1795908127,
+    "sha256": "58af91511020be3d712e8baf971905bf6ab18f846e1c1e00b18458fd75bb50b1"
+   },
+   {
+    "path": "nFire/nFire_17.asc",
+    "bytes": 126613,
+    "mtime": 1795908257,
+    "sha256": "b84083917d1d985d0106a4ea2e250308a9772e4e74c5972503eeb8e855f5b930"
+   },
+   {
+    "path": "nFire/nFire_18.asc",
+    "bytes": 126613,
+    "mtime": 1795908722,
+    "sha256": "14a4474d1d4d49c5e338266acffd044718596f2db6e99a39a7ac4c9cee941792"
+   },
+   {
+    "path": "nFire/nFire_19.asc",
+    "bytes": 126613,
+    "mtime": 1795909571,
+    "sha256": "8e5416d71cf1a140c8b126d627e5082ccd329bc98f14dd199b65b6fd6f67f24e"
+   },
+   {
+    "path": "nFire/nFire_2.asc",
+    "bytes": 126613,
+    "mtime": 1795900191,
+    "sha256": "e9ebd07f3a19d7d874410f8d256693d021e9520c06692dd2c60fd7d58dfe1165"
+   },
+   {
+    "path": "nFire/nFire_20.asc",
+    "bytes": 126613,
+    "mtime": 1795909690,
+    "sha256": "e9e8d943e128bcbabdf3f16c072d9ba5daca634bf96b2abf77c5e63509c17d79"
+   },
+   {
+    "path": "nFire/nFire_21.asc",
+    "bytes": 126613,
+    "mtime": 1795909694,
+    "sha256": "dd38af7c75bf3742a51e3956338887180187704442218e1d929f1995dd47b6c9"
+   },
+   {
+    "path": "nFire/nFire_3.asc",
+    "bytes": 126613,
+    "mtime": 1795901171,
+    "sha256": "50b28a75b61a5439bff2f0dd39d68580e2a956a45fc111c710b9014144a536bf"
+   },
+   {
+    "path": "nFire/nFire_4.asc",
+    "bytes": 126613,
+    "mtime": 1795901503,
+    "sha256": "58b739c1649b4d72f62695742de1a54c24bc303777d6b92a8ad955a5b70f05f9"
+   },
+   {
+    "path": "nFire/nFire_5.asc",
+    "bytes": 126613,
+    "mtime": 1795901848,
+    "sha256": "e12480ff269051965fac6442184daab72e5ac2d72dac306d6fcddd35a5c4ac7b"
+   },
+   {
+    "path": "nFire/nFire_6.asc",
+    "bytes": 126613,
+    "mtime": 1795902086,
+    "sha256": "b5a839d1d1835426f40f3a502b6a5492526453508b4af8d35a74918dca2e057c"
+   },
+   {
+    "path": "nFire/nFire_7.asc",
+    "bytes": 126613,
+    "mtime": 1795902195,
+    "sha256": "3c196df249e31184176cdcd5fe21136d363637731b1fb19ec65c2f990a305821"
+   },
+   {
+    "path": "nFire/nFire_8.asc",
+    "bytes": 126613,
+    "mtime": 1795903594,
+    "sha256": "abd1d63f5b6bec710834c3da4f07009e25d162ef84f78512880ef5070beca40d"
+   },
+   {
+    "path": "nFire/nFire_9.asc",
+    "bytes": 126613,
+    "mtime": 1795905269,
+    "sha256": "e96d64e12eca9a8d8b394b210be4df3958016219c8a810e13fca4d3d34277e27"
+   }
+  ]
+ }
+}

@@ -1,0 +1,64 @@
+Compression measurements on samples of the project directory, 2026-12-01/02, on Cuddles
+(Threadripper 7970X). Raw output of the scripts in archiving/scripts/, trimmed. Every parquet
+variant marked "exact True" was read back and compared bit for bit with the original.
+
+=== disk vs data size (why `du -sh` says 1.6 TB and a file scan says 2.49 TB) ============
+The FF_Lab NAS compresses transparently. `stat` on the share:
+  climate txt  TaiESM1-ssp370-pr-2080.txt    16,121,176 B apparent    1,999 KiB on disk (~8x)
+  area_dom chunk_0 (snappy parquet)          64,328,386 B apparent   55,978 KiB on disk (1.15x)
+  TaiESM1ssp370.sqlite (climate database)    1.69 GB apparent        1.06 GB on disk
+  lcp02 spinup_300.sqlite                    6.03 GB apparent        4.12 GB on disk
+  lcp03 supporting_data/climate_link          102 GB apparent          24 GB on disk
+
+=== processed parquet (processed_recompress_test.py) ======================================
+area_dom lcp01 NorEsm2-MMssp245 fri10 rep_1 chunk_0: 604,620 rows, original 64.3 MB (snappy)
+  whole-number doubles -> int32: ru, rid, year, replicate;  float32-exact: none
+  zstd3, same types                     56.0 MB    1.15x   exact True
+  zstd3 + int + bss/dict                52.2 MB    1.23x   exact True
+    + zstd 9                            51.8 MB    1.24x   exact True
+    + zstd 9, sorted ru,year            44.9 MB    1.43x   exact True
+    + zstd 19, sorted ru,year           43.8 MB    1.47x   exact True
+  LOSSY all floats -> float32           22.0 MB    2.93x   (rejected: no precision reduction)
+area_dom lcp05 TaiESM1ssp370 fri120 rep_3 chunk_80: 431,116 rows, original 48.8 MB
+    + zstd 19, sorted ru,year           34.1 MB    1.43x   exact True
+  LOSSY all floats -> float32           17.3 MB    2.82x
+burned_rids lcp01 NorEsm2-MMssp245 fri10 rep_11: 555,160 rows, original 159.8 MB
+  float32-exact: crownkill, gap_to_next
+    + zstd 19, sorted rid,year         122.6 MB    1.30x   exact True
+  LOSSY all floats -> float32           58.5 MB    2.73x
+burned_rids lcp05 TaiESM1ssp370 fri120 rep_3: 40,656 rows, original 11.1 MB
+    + zstd 19, sorted rid,year           7.5 MB    1.47x   exact True
+
+=== area_dom without its 7 derived columns (derived_test.py, numpy) ======================
+All 7 recomputed bit-exactly in every sample; sizes use the best lossless layout above.
+  lcp01 ... fri10 rep_1 chunk_0     all columns 43.8 MB (1.47x) | without the 7: 22.8 MB (2.83x)
+  lcp05 ... fri120 rep_3 chunk_80   all columns 34.1 MB (1.43x) | without the 7: 18.4 MB (2.66x)
+  lcp03 ... rep_1 chunk_40          all columns 34.2 MB (1.54x) | without the 7: 16.4 MB (3.21x)
+
+=== the same in R (rederive_area_dom.R --check) ==========================================
+18 of 18 chunks re-derived bit for bit: 14 random scenario chunks + 3 random spinup chunks
+(seed 20261202, all six landscapes, all three GCMs) + lcp01 fri10 rep_1 chunk_0.
+sp.dom: values identical in every row; factor level ORDER differs (alphabetical vs first
+appearance) because the original files store sp.dom as plain strings -- see the R script.
+
+=== other categories ======================================================================
+climate-link txt (one landscape-year file each)   zstd -19 --long      xz -9
+  TaiESM1-ssp370-tasmax-2080.txt  17.4 MB         16.85x               20.41x
+  TaiESM1-ssp370-vp-2080.txt      16.9 MB         17.69x               22.76x
+  TaiESM1-ssp370-pr-2080.txt      16.1 MB         30.95x               52.67x
+climate database lcp03 TaiESM1ssp370.sqlite 1.69 GB
+  zstd -19 --long  0.29 GB  5.90x      xz -9  0.23 GB  7.22x
+spinup snapshot lcp02 spinup_300.sqlite 6.03 GB (trees 32.3M rows, saplings 72.7M rows)
+  zstd -19 --long  2.20 GB  2.74x      xz -9  1.91 GB  3.16x
+KBDI lcp03 TaiESM1ssp370 fri60 rep_2 kbdi.tar.gz: 52.7 MB tar
+  as stored (gzip) 13.8 MB 3.81x   zstd -19 --long 10.9 MB 4.85x   xz -9 10.8 MB 4.89x
+
+=== exact duplicates among the kept files (dup_scan.py) ===================================
+44 groups, 1.79 GB in redundant copies: ArcticDEM tiles shared between landscapes 03/05 and
+04/06 (~1.2 GB), forest_species_init_lc_yrN.tif identical across years, lip/*.bin copies of
+data/shared-xml-create/lip. Full list in dups.json.
+
+=== git ==================================================================================
+.git = 8.4 GB, almost all junk: .git/objects/pack/tmp_pack_cipsfI (2.5 GB, left by an
+interrupted git operation) and two loose blobs of 2.89 GB and 2.88 GB (0f4438b5..., fae96683...)
+that no branch or tag reaches. The real history pack is 10.9 MiB.

@@ -1,0 +1,8 @@
+source: /d/quinn/iland-compression-tests/rep_3/NorEsm2-MMssp245_dbh2.5_onlysimfalse_fri60_3.sqlite  bytes: 41280811008  threads: 32
+zstd -3  --long=27     rc=0      40.4 s   1020.9 MB/s  out   14.87 GB  ratio  2.78x
+zstd -9  --long=27     rc=0      82.2 s    502.1 MB/s  out   13.44 GB  ratio  3.07x
+zstd -19 --long=27     rc=0     953.9 s     43.3 MB/s  out   12.06 GB  ratio  3.42x
+xz -6                  rc=0     501.7 s     82.3 MB/s  out   10.44 GB  ratio  3.95x
+decompress zstd-3 + sha256: 86.7 s (476 MB/s incl. hashing)
+round trip: BYTE-IDENTICAL (dd549d4ffa98f2991677f0ae356e4fe5a0c31b19827ae88e9094647a92aa29ba)
+DONE

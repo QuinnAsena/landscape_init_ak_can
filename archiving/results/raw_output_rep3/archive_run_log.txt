@@ -1,0 +1,27 @@
+archive_replicate 1.0 (2026-12-01)
+source  D:\quinn\iland-compression-tests\rep_3\NorEsm2-MMssp245_dbh2.5_onlysimfalse_fri60_3.sqlite  (41.28 GB, 6 tables)
+output  D:\quinn\iland-compression-tests\_out\archive\rep_3
+workers 16
+  pass 1: 25/180 chunks      40 s
+  pass 1: 50/180 chunks      69 s
+  pass 1: 75/180 chunks      93 s
+  pass 1: 100/180 chunks     122 s
+  pass 1: 125/180 chunks     150 s
+  pass 1: 150/180 chunks     174 s
+  pass 1: 175/180 chunks     211 s
+  pass 1: 180/180 chunks     215 s
+  pass 2: 10/37 parts       33 s
+  pass 2: 20/37 parts       51 s
+  pass 2: 30/37 parts       64 s
+  pass 2: 37/37 parts       79 s
+  carbon          rows    5,372,076    0.883 GB  parts   1  fingerprint match  aggregates match  OK
+  fire            rows           21    0.000 GB  parts   1  fingerprint match  aggregates match  OK
+  runinfo         rows            1    0.000 GB  parts   1  fingerprint match  aggregates match  OK
+  saplingdetail   rows  668,502,697    5.642 GB  parts  31  fingerprint match  aggregates match  OK
+  stand           rows   20,693,354    1.145 GB  parts   2  fingerprint match  aggregates match  OK
+  water           rows    5,310,328    0.329 GB  parts   1  fingerprint match  aggregates match  OK
+  files.tar.zst   130 files, 163.0 MB -> 18.2 MB  OK
+
+archive 8.017 GB  (sqlite 41.28 GB -> 5.16x)   pass1 215s  pass2 79s  total 325s
+VERIFIED -> D:\quinn\iland-compression-tests\_out\archive\rep_3
+exit 0

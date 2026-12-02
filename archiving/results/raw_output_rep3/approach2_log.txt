@@ -1,0 +1,44 @@
+6 tables, 180 chunks of <= 4,000,000 rows, 16 workers
+  20/180 chunks       48 s
+  40/180 chunks       72 s
+  60/180 chunks       99 s
+  80/180 chunks      130 s
+  100/180 chunks      161 s
+  120/180 chunks      179 s
+  140/180 chunks      198 s
+  160/180 chunks      222 s
+  180/180 chunks      269 s
+
+--- verification layer 1 (per-chunk read-back) ---
+all chunks equal: True
+
+--- verification layer 2 (sqlite aggregates vs parquet aggregates) ---
+  carbon          zstd3      rows=  5,372,076  MATCH
+  carbon          zstd9      rows=  5,372,076  MATCH
+  carbon          zstd9_bss  rows=  5,372,076  MATCH
+  fire            zstd3      rows=         21  MATCH
+  fire            zstd9      rows=         21  MATCH
+  fire            zstd9_bss  rows=         21  MATCH
+  runinfo         zstd3      rows=          1  MATCH
+  runinfo         zstd9      rows=          1  MATCH
+  runinfo         zstd9_bss  rows=          1  MATCH
+  saplingdetail   zstd3      rows=668,502,697  MATCH
+  saplingdetail   zstd9      rows=668,502,697  MATCH
+  saplingdetail   zstd9_bss  rows=668,502,697  MATCH
+  stand           zstd3      rows= 20,693,354  MISMATCH count_ha.sum: sqlite=9946918496.634384 parquet=9945038734.0
+  stand           zstd9      rows= 20,693,354  MISMATCH count_ha.sum: sqlite=9946918496.634384 parquet=9945038734.0
+  stand           zstd9_bss  rows= 20,693,354  MISMATCH count_ha.sum: sqlite=9946918496.634384 parquet=9945038734.0
+  water           zstd3      rows=  5,310,328  MISMATCH snowcover_days.sum: sqlite=1027682462.1700164 parquet=1027682420.0; radiation_snowcover.sum: sqlite=9050220649.264832 parquet=9047577200.0; radiation_snowcover.min: sqlite=('exact', 926.93) parquet=('exact', 926)
+  water           zstd9      rows=  5,310,328  MISMATCH snowcover_days.sum: sqlite=1027682462.1700164 parquet=1027682420.0; radiation_snowcover.sum: sqlite=9050220649.264832 parquet=9047577200.0; radiation_snowcover.min: sqlite=('exact', 926.93) parquet=('exact', 926)
+  water           zstd9_bss  rows=  5,310,328  MISMATCH snowcover_days.sum: sqlite=1027682462.1700164 parquet=1027682420.0; radiation_snowcover.sum: sqlite=9050220649.264832 parquet=9047577200.0; radiation_snowcover.min: sqlite=('exact', 926.93) parquet=('exact', 926)
+
+--- sizes (source 41.28 GB, convert wall 269 s with 16 workers) ---
+  zstd3        11.193 GB   ratio    3.7x   write CPU-s      277
+  zstd9        10.899 GB   ratio    3.8x   write CPU-s      746
+  zstd9_bss    13.448 GB   ratio    3.1x   write CPU-s      358
+  carbon          rows    5,372,076  zstd3   1.074 GB  zstd9   1.070 GB  zstd9_bss   0.959 GB
+  fire            rows           21  zstd3   0.000 GB  zstd9   0.000 GB  zstd9_bss   0.000 GB
+  runinfo         rows            1  zstd3   0.000 GB  zstd9   0.000 GB  zstd9_bss   0.000 GB
+  saplingdetail   rows  668,502,697  zstd3   8.351 GB  zstd9   8.082 GB  zstd9_bss  10.791 GB
+  stand           rows   20,693,354  zstd3   1.387 GB  zstd9   1.369 GB  zstd9_bss   1.344 GB
+  water           rows    5,310,328  zstd3   0.381 GB  zstd9   0.379 GB  zstd9_bss   0.355 GB

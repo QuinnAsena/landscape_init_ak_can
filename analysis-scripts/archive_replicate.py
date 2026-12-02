@@ -47,6 +47,9 @@ VERIFICATION -- the archive is renamed into place only if ALL of these pass:
                    counts) against the same computed from the parquet. This is the only check
                    that sees the sqlite -> Python -> Arrow step, which is where the truncation
                    above happens. Check 2 cannot see it.
+                   The SQLite queries run in parallel over rowid ranges. The first range has no
+                   lower bound and the last none upper, so together they cover EVERY row of
+                   the table, including any rowid that the pass-1 chunks (1..max) would miss.
   4. files:        every non-sqlite file is in the tar, and each member's sha256 matches the
                    original. The tar is checked by decompressing it from disk.
 """
@@ -70,7 +73,10 @@ import pyarrow.compute as pc
 import pyarrow.ipc as ipc
 import pyarrow.parquet as pq
 
-VERSION = "archive_replicate 1.0 (2026-12-01)"
+VERSION = "archive_replicate 1.1 (2026-12-02)"
+# 1.1: the SQLite side of check 3 runs as parallel rowid-range queries instead of one query per
+#      table. In 1.0, the single query on saplingdetail was the critical path on Derecho, where the
+#      run took 907 s against 237 s for the two passes.
 
 ROW_GROUP = 1 << 20            # rows per parquet row group
 PARQUET_ZSTD_LEVEL = 3         # level 9 bought only 2-3% for 2.7x the write time
@@ -208,18 +214,38 @@ def merge_aggregates(parts):
 # ------------------------------------------------------------------------------------------
 # worker tasks (top level so they pickle under spawn on Windows)
 # ------------------------------------------------------------------------------------------
-def task_sqlite_counts(src, table, col):
-    """Value counts of one TEXT column, computed by SQLite (its own full scan, so it runs as a
-    separate task in parallel with the numeric scan)."""
+def sqlite_ranges(maxrow, chunk):
+    """rowid ranges for the SQLite side of check 3: the pass-1 chunk boundaries, but with the
+    first range open below and the last open above, so every row of the table is counted
+    whatever its rowid. None means unbounded."""
+    starts = list(range(1, maxrow + 1, chunk)) or [1]
+    return [(None if i == 0 else lo, None if i == len(starts) - 1 else lo + chunk - 1)
+            for i, lo in enumerate(starts)]
+
+
+def _rowid_where(lo, hi):
+    conds, params = [], []
+    if lo is not None:
+        conds.append("rowid >= ?"); params.append(lo)
+    if hi is not None:
+        conds.append("rowid <= ?"); params.append(hi)
+    return conds, params
+
+
+def task_sqlite_counts(src, table, col, lo=None, hi=None):
+    """Value counts of one TEXT column over one rowid range, computed by SQLite."""
     con = open_ro(src)
-    vc = con.execute(f'select "{col}", count(*) from "{table}" where "{col}" is not null group by 1')
+    conds, params = _rowid_where(lo, hi)
+    where = " and ".join(conds + [f'"{col}" is not null'])
+    vc = con.execute(f'select "{col}", count(*) from "{table}" where {where} group by 1', params)
     out = {k: v for k, v in vc}
     con.close()
     return table, col, out
 
 
-def task_sqlite_aggregates(src, table):
-    """Aggregates computed by SQLite itself -- the independent side of check 3."""
+def task_sqlite_aggregates(src, table, lo=None, hi=None):
+    """Aggregates computed by SQLite itself over one rowid range -- the independent side of
+    check 3. Ranges are merged with merge_sqlite_aggregates."""
     con = open_ro(src)
     cols = table_columns(con, table)
     parts, spec = ["count(*)"], []
@@ -230,12 +256,33 @@ def task_sqlite_aggregates(src, table):
             parts += [f"sum({q})", f"min({q})", f"max({q})"]; spec += [(name, "sum"), (name, "min"), (name, "max")]
         elif decl == "REAL":
             parts += [f"total({q})", f"min({q})", f"max({q})"]; spec += [(name, "sum"), (name, "min"), (name, "max")]
-    row = con.execute(f'select {", ".join(parts)} from "{table}"').fetchone()
+    conds, params = _rowid_where(lo, hi)
+    where = f" where {' and '.join(conds)}" if conds else ""
+    row = con.execute(f'select {", ".join(parts)} from "{table}"{where}', params).fetchone()
     out = {"rows": row[0], "cols": {name: {} for name, _ in cols}}
     for (name, key), v in zip(spec, row[1:]):
         out["cols"][name][key] = v
     con.close()
     return table, out
+
+
+def merge_sqlite_aggregates(parts):
+    """Combine per-range SQLite aggregates. Integer sums stay exact (python ints); float totals
+    differ from a single total() only by summation order, which FLOAT_SUM_RTOL allows for."""
+    merged = {"rows": 0, "cols": {}}
+    for p in parts:
+        merged["rows"] += p["rows"]
+        for c, d in p["cols"].items():
+            m = merged["cols"].setdefault(c, {})
+            for k, v in d.items():
+                if k == "nonnull":
+                    m[k] = m.get(k, 0) + v
+                elif k == "sum":                   # sum() of no rows is NULL; keep None if all are
+                    m[k] = v if m.get(k) is None else (m[k] if v is None else m[k] + v)
+                elif k in ("min", "max"):
+                    f = min if k == "min" else max
+                    m[k] = v if m.get(k) is None else (m[k] if v is None else f(m[k], v))
+    return merged
 
 
 def task_pass1(src, table, cols, lo, hi, k, spill_dir, bucket_col):
@@ -454,16 +501,22 @@ def main():
     # (numpy's BLAS starts some at import) can deadlock a worker.
     with ProcessPoolExecutor(max_workers=args.workers,
                              mp_context=multiprocessing.get_context("spawn")) as ex:
-        # independent sqlite aggregates run alongside pass 1
-        agg_futs = [ex.submit(task_sqlite_aggregates, src, t) for t in tables]
-        cnt_futs = [ex.submit(task_sqlite_counts, src, t, n) for t in tables for n, d in cols[t] if d == "TEXT"]
-
         # ---- pass 1: read, convert, fingerprint, spill --------------------------------------
+        # The independent SQLite aggregates (check 3) are split into the same rowid ranges as
+        # pass 1, open-ended at both ends of the table, and submitted interleaved with the
+        # pass-1 chunks, so both sides read the same pages close together in time.
         t0 = time.perf_counter()
-        jobs = [(t, lo, min(lo + args.chunk_rows - 1, maxrow[t]), k)
-                for t in tables for k, lo in enumerate(range(1, maxrow[t] + 1, args.chunk_rows))]
-        p1 = [ex.submit(task_pass1, src, t, cols[t], lo, hi, k, spill, bucket_col[t])
-              for t, lo, hi, k in jobs]
+        agg_futs, cnt_futs, p1 = [], [], []
+        for t in tables:
+            text_cols = [n for n, d in cols[t] if d == "TEXT"]
+            starts = list(range(1, maxrow[t] + 1, args.chunk_rows))
+            for k, (lo, hi) in enumerate(sqlite_ranges(maxrow[t], args.chunk_rows)):
+                agg_futs.append(ex.submit(task_sqlite_aggregates, src, t, lo, hi))
+                cnt_futs += [ex.submit(task_sqlite_counts, src, t, n, lo, hi) for n in text_cols]
+                if k < len(starts):                # an empty table has a range but no chunk
+                    a = starts[k]
+                    p1.append(ex.submit(task_pass1, src, t, cols[t], a,
+                                        min(a + args.chunk_rows - 1, maxrow[t]), k, spill, bucket_col[t]))
         r1 = []
         for i, f in enumerate(as_completed(p1), 1):
             r1.append(f.result())
@@ -531,10 +584,16 @@ def main():
         T["pass2_s"] = time.perf_counter() - t0
 
         t0 = time.perf_counter()
-        sq_aggs = dict(f.result() for f in agg_futs)
+        by_table = {}
+        for f in agg_futs:
+            t, part = f.result()
+            by_table.setdefault(t, []).append(part)
+        sq_aggs = {t: merge_sqlite_aggregates(ps) for t, ps in by_table.items()}
         for f in cnt_futs:
             t, n, counts = f.result()
-            sq_aggs[t]["cols"][n]["counts"] = counts
+            cc = sq_aggs[t]["cols"][n].setdefault("counts", {})
+            for key, v in counts.items():
+                cc[key] = cc.get(key, 0) + v
         T["sqlite_aggregates_wait_s"] = time.perf_counter() - t0
 
     # ---- checks --------------------------------------------------------------------------
@@ -574,7 +633,9 @@ def main():
     print(f"  files.tar.zst   {len(files)} files, {tar_raw / 1e6:.1f} MB -> {tar_comp / 1e6:.1f} MB  "
           f"{'OK' if not tar_bad else 'FAIL ' + '; '.join(tar_bad)}", flush=True)
 
+    t0 = time.perf_counter()
     shutil.rmtree(spill, ignore_errors=True)
+    T["cleanup_s"] = time.perf_counter() - t0
     T["total_s"] = time.time() - T.pop("start")
     tables_bytes = sum(v["bytes"] for v in report.values())
     manifest = {
@@ -601,7 +662,8 @@ def main():
     src_b = os.path.getsize(src)
     print(f"\narchive {(tables_bytes + tar_comp) / 1e9:.3f} GB  (sqlite {src_b / 1e9:.2f} GB -> "
           f"{src_b / max(1, tables_bytes):.2f}x)   pass1 {T['pass1_s']:.0f}s  pass2 {T['pass2_s']:.0f}s  "
-          f"total {T['total_s']:.0f}s")
+          f"sqlite-check wait {T['sqlite_aggregates_wait_s']:.0f}s  files {T['files_s']:.0f}s  "
+          f"cleanup {T['cleanup_s']:.0f}s  total {T['total_s']:.0f}s")
     if problems:
         print(f"\nNOT VERIFIED -- {len(problems)} problem(s); left in {partial} for inspection")
         return 1

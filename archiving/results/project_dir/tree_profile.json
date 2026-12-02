@@ -1,0 +1,1184 @@
+{
+ "root": "Z:/personal_storage/quinn_storage/landscape_init_ak_can",
+ "files": 93471,
+ "seconds": 54.20127463340759,
+ "total_bytes": 2493098869173,
+ "by_top": [
+  [
+   "landscape_alaska_01",
+   443349405681,
+   14277
+  ],
+  [
+   "landscape_alaska_03",
+   437436311791,
+   14721
+  ],
+  [
+   "landscape_alaska_05",
+   406895497219,
+   11191
+  ],
+  [
+   "landscape_alaska_02",
+   400874361549,
+   14505
+  ],
+  [
+   "landscape_alaska_06",
+   395611707568,
+   11195
+  ],
+  [
+   "landscape_alaska_04",
+   382253978447,
+   11273
+  ],
+  [
+   "iLandc_container",
+   14365841236,
+   6
+  ],
+  [
+   ".git",
+   8406189927,
+   2047
+  ],
+  [
+   "thread-scaling-test",
+   2752247008,
+   80
+  ],
+  [
+   "data",
+   1119046069,
+   71
+  ],
+  [
+   "(root files)",
+   13269928,
+   18
+  ],
+  [
+   "logs",
+   10751353,
+   13590
+  ],
+  [
+   "std_out",
+   9254904,
+   372
+  ],
+  [
+   "workflow-output",
+   340184,
+   20
+  ],
+  [
+   "analysis-scripts",
+   296324,
+   29
+  ],
+  [
+   "scripts",
+   184151,
+   21
+  ],
+  [
+   "scenario-launch",
+   145362,
+   39
+  ],
+  [
+   "spin-up-launch",
+   24631,
+   10
+  ],
+  [
+   "local-launch",
+   14298,
+   4
+  ],
+  [
+   "tmp-test-scripts",
+   1431,
+   1
+  ],
+  [
+   ".claude",
+   112,
+   1
+  ]
+ ],
+ "by_ext": [
+  [
+   "parquet",
+   1544328395446,
+   25930
+  ],
+  [
+   "txt",
+   647373461221,
+   44955
+  ],
+  [
+   "sqlite",
+   239108118528,
+   154
+  ],
+  [
+   "tar.gz",
+   32041333948,
+   2340
+  ],
+  [
+   "sif",
+   14365831168,
+   2
+  ],
+  [
+   "(none)",
+   8394789441,
+   2031
+  ],
+  [
+   "tif",
+   7020759629,
+   440
+  ],
+  [
+   "asc",
+   138989724,
+   852
+  ],
+  [
+   "keep",
+   101797847,
+   1
+  ],
+  [
+   "bin",
+   61038936,
+   42
+  ],
+  [
+   "filepart",
+   59051856,
+   1
+  ],
+  [
+   "shp",
+   33732712,
+   8
+  ],
+  [
+   "csv",
+   29891632,
+   2447
+  ],
+  [
+   "pack",
+   11384159,
+   1
+  ],
+  [
+   "log",
+   10751353,
+   13590
+  ],
+  [
+   "out",
+   9254904,
+   372
+  ],
+  [
+   "dbf",
+   3882295,
+   8
+  ],
+  [
+   "xml",
+   2250037,
+   52
+  ],
+  [
+   "svg",
+   1116013,
+   2
+  ],
+  [
+   "css",
+   535234,
+   4
+  ],
+  [
+   "png",
+   375972,
+   12
+  ],
+  [
+   "js",
+   313420,
+   22
+  ],
+  [
+   "sh",
+   305080,
+   43
+  ],
+  [
+   "r",
+   279181,
+   36
+  ],
+  [
+   "md",
+   220132,
+   17
+  ],
+  [
+   "rmd",
+   181177,
+   6
+  ],
+  [
+   "woff",
+   180288,
+   1
+  ],
+  [
+   "json",
+   161534,
+   7
+  ],
+  [
+   "qmd",
+   154235,
+   11
+  ],
+  [
+   "html",
+   61030,
+   1
+  ],
+  [
+   "pyc",
+   60999,
+   1
+  ],
+  [
+   "shx",
+   49624,
+   8
+  ],
+  [
+   "sbn",
+   43820,
+   3
+  ],
+  [
+   "py",
+   31457,
+   1
+  ],
+  [
+   "sample",
+   25827,
+   14
+  ],
+  [
+   "graph",
+   21893,
+   4
+  ],
+  [
+   "prj",
+   13386,
+   32
+  ],
+  [
+   "idx",
+   8044,
+   1
+  ],
+  [
+   "docx",
+   7544,
+   1
+  ],
+  [
+   "def",
+   2524,
+   3
+  ],
+  [
+   "sbx",
+   2124,
+   3
+  ],
+  [
+   "ps1",
+   1673,
+   1
+  ],
+  [
+   "rev",
+   1048,
+   1
+  ],
+  [
+   "yml",
+   1038,
+   2
+  ],
+  [
+   "cpg",
+   40,
+   8
+  ]
+ ],
+ "by_prefix": [
+  [
+   "landscape_alaska_*/output/landscape_alaska_*_2015-2100scenario/processed  [.parquet]",
+   1400527643199,
+   23400
+  ],
+  [
+   "landscape_alaska_*/supporting_data/climate_link/NorEsm2-MM  [.txt]",
+   234919403122,
+   13590
+  ],
+  [
+   "landscape_alaska_*/supporting_data/climate_link/UKESM1-0-LL  [.txt]",
+   204118976736,
+   11640
+  ],
+  [
+   "landscape_alaska_*/supporting_data/climate_link/TaiESM1  [.txt]",
+   192099974115,
+   11640
+  ],
+  [
+   "landscape_alaska_*/output/archive/landscape_alaska_*_2015-2100scenario  [.parquet]",
+   105083732485,
+   1701
+  ],
+  [
+   "landscape_alaska_*/databases  [.sqlite]",
+   100112887808,
+   60
+  ],
+  [
+   "landscape_alaska_*/snapshot  [.sqlite]",
+   71650295808,
+   6
+  ],
+  [
+   "landscape_alaska_*/snapshot/archive_2026-05_kbdiref-default-0.038  [.sqlite]",
+   67343851520,
+   6
+  ],
+  [
+   "landscape_alaska_*/output/landscape_alaska_*_2015-2100scenario/processed  [.tar.gz]",
+   32041333948,
+   2340
+  ],
+  [
+   "landscape_alaska_*/output/archive/landscape_alaska_*_1950-1980spinup  [.parquet]",
+   24586085368,
+   558
+  ],
+  [
+   "iLandc_container  [.sif]",
+   14365831168,
+   2
+  ],
+  [
+   "landscape_alaska_*/output/landscape_alaska_*_1950-1980spinup/processed  [.parquet]",
+   14117856043,
+   270
+  ],
+  [
+   "landscape_alaska_*/output/archive/landscape_alaska_*_onlyfire  [.txt]",
+   12925828326,
+   7797
+  ],
+  [
+   "landscape_alaska_*/supporting_data/gis/dem  [.tif]",
+   4676551750,
+   48
+  ],
+  [
+   ".git/objects/0f  [.(none)]",
+   2825652107,
+   7
+  ],
+  [
+   ".git/objects/fa  [.(none)]",
+   2815867893,
+   5
+  ],
+  [
+   "thread-scaling-test/results  [.txt]",
+   2545903664,
+   43
+  ],
+  [
+   ".git/objects/pack  [.(none)]",
+   2498887680,
+   1
+  ],
+  [
+   "data/landscape_selection  [.tif]",
+   1070728128,
+   1
+  ],
+  [
+   "landscape_alaska_*/supporting_data/gis  [.tif]",
+   640465807,
+   30
+  ],
+  [
+   "landscape_alaska_*/gis  [.txt]",
+   541014133,
+   36
+  ],
+  [
+   "landscape_alaska_*/supporting_data/gis/init  [.tif]",
+   433635340,
+   186
+  ],
+  [
+   "landscape_alaska_*/gis  [.tif]",
+   169005793,
+   24
+  ],
+  [
+   "landscape_alaska_*/output/archive/landscape_alaska_*_onlyfire  [.asc]",
+   138989724,
+   852
+  ],
+  [
+   "landscape_alaska_*/output/landscape_alaska_*_1950-1980spinup/processed  [.txt]",
+   113270841,
+   180
+  ],
+  [
+   "thread-scaling-test  [.txt]",
+   103331363,
+   1
+  ],
+  [
+   "thread-scaling-test/results  [.keep]",
+   101797847,
+   1
+  ],
+  [
+   "landscape_alaska_*/output/archive/landscape_alaska_*_1950-1980spinup  [.filepart]",
+   59051856,
+   1
+  ],
+  [
+   "landscape_alaska_*/lip  [.bin]",
+   52319088,
+   36
+  ],
+  [
+   "data/historic_fire/raw_data/fire  [.shp]",
+   33487412,
+   3
+  ],
+  [
+   "landscape_alaska_*/output/landscape_alaska_*_2015-2100scenario/processed  [.csv]",
+   29147774,
+   2340
+  ],
+  [
+   ".git/objects/92  [.(none)]",
+   23811132,
+   11
+  ],
+  [
+   "landscape_alaska_*/supporting_data/ABoVE_LandCover  [.tif]",
+   21672212,
+   6
+  ],
+  [
+   ".git/objects/39  [.(none)]",
+   15234106,
+   10
+  ],
+  [
+   ".git/objects/f6  [.(none)]",
+   14831552,
+   10
+  ],
+  [
+   "  [.parquet]",
+   13078351,
+   1
+  ],
+  [
+   ".git/objects/9d  [.(none)]",
+   12146895,
+   11
+  ],
+  [
+   ".git/objects/pack  [.pack]",
+   11384159,
+   1
+  ],
+  [
+   ".git/objects/0c  [.(none)]",
+   8738051,
+   5
+  ],
+  [
+   "data/shared-xml-create/lip  [.bin]",
+   8719848,
+   6
+  ],
+  [
+   ".git/objects/8a  [.(none)]",
+   7886712,
+   9
+  ],
+  [
+   ".git/objects/02  [.(none)]",
+   7881597,
+   4
+  ],
+  [
+   ".git/objects/66  [.(none)]",
+   7869086,
+   8
+  ],
+  [
+   ".git/objects/f1  [.(none)]",
+   7842419,
+   8
+  ],
+  [
+   ".git/objects/d1  [.(none)]",
+   7743620,
+   13
+  ],
+  [
+   ".git/objects/0b  [.(none)]",
+   7723915,
+   7
+  ],
+  [
+   "logs/_pre_rebuild_20261116  [.log]",
+   7165858,
+   9060
+  ],
+  [
+   ".git/objects/16  [.(none)]",
+   7013360,
+   9
+  ],
+  [
+   ".git/objects/7f  [.(none)]",
+   6966990,
+   8
+  ],
+  [
+   ".git/objects/f8  [.(none)]",
+   6957352,
+   9
+  ],
+  [
+   ".git/objects/71  [.(none)]",
+   6898517,
+   12
+  ],
+  [
+   ".git/objects/82  [.(none)]",
+   6809455,
+   12
+  ],
+  [
+   ".git/objects/77  [.(none)]",
+   6789282,
+   5
+  ],
+  [
+   ".git/objects/e5  [.(none)]",
+   6769019,
+   12
+  ],
+  [
+   ".git/objects/37  [.(none)]",
+   6690339,
+   6
+  ],
+  [
+   ".git/objects/1a  [.(none)]",
+   6652830,
+   5
+  ],
+  [
+   ".git/objects/b6  [.(none)]",
+   6632139,
+   6
+  ],
+  [
+   ".git/objects/19  [.(none)]",
+   6614173,
+   4
+  ],
+  [
+   ".git/objects/11  [.(none)]",
+   6539157,
+   6
+  ],
+  [
+   ".git/objects/21  [.(none)]",
+   6468031,
+   9
+  ],
+  [
+   ".git/objects/9a  [.(none)]",
+   6451476,
+   8
+  ],
+  [
+   ".git/objects/87  [.(none)]",
+   6399904,
+   8
+  ],
+  [
+   ".git/objects/72  [.(none)]",
+   6351408,
+   8
+  ],
+  [
+   ".git/objects/ce  [.(none)]",
+   6344877,
+   4
+  ],
+  [
+   ".git/objects/c4  [.(none)]",
+   4619725,
+   3
+  ],
+  [
+   "landscape_alaska_*/supporting_data/climate_link  [.txt]",
+   4255524,
+   6
+  ],
+  [
+   "data/historic_fire/raw_data/fire  [.dbf]",
+   3807531,
+   3
+  ],
+  [
+   "logs  [.log]",
+   3585495,
+   4530
+  ],
+  [
+   "landscape_alaska_*  [.xml]",
+   1946666,
+   24
+  ],
+  [
+   "landscape_alaska_*/supporting_data/soils/silt  [.tif]",
+   1813430,
+   36
+  ],
+  [
+   "landscape_alaska_*/supporting_data/soils/sand  [.tif]",
+   1758056,
+   36
+  ],
+  [
+   ".git/objects/2b  [.(none)]",
+   1656280,
+   21
+  ],
+  [
+   "landscape_alaska_*/supporting_data/ABoVE_Water  [.tif]",
+   1606154,
+   6
+  ],
+  [
+   "landscape_alaska_*/supporting_data/soils/clay  [.tif]",
+   1602161,
+   36
+  ],
+  [
+   ".git/objects/46  [.(none)]",
+   1414904,
+   11
+  ],
+  [
+   "landscape_alaska_*/init  [.txt]",
+   1357338,
+   6
+  ],
+  [
+   "landscape_alaska_*/supporting_data/soils/depth  [.tif]",
+   1240367,
+   6
+  ],
+  [
+   "data/lora_proj_temp/img  [.svg]",
+   1116013,
+   2
+  ],
+  [
+   ".git/objects/1e  [.(none)]",
+   1085587,
+   7
+  ],
+  [
+   ".git/objects/5e  [.(none)]",
+   1074479,
+   10
+  ],
+  [
+   ".git/objects/f3  [.(none)]",
+   1062694,
+   10
+  ],
+  [
+   "landscape_alaska_*/output/archive/landscape_alaska_*_onlyfire  [.sqlite]",
+   995328,
+   81
+  ],
+  [
+   "std_out/stdout-7431373.desched1  [.out]",
+   877257,
+   32
+  ],
+  [
+   "std_out/stdout-7431375.desched1  [.out]",
+   875948,
+   32
+  ],
+  [
+   "std_out/stdout-7431374.desched1  [.out]",
+   875549,
+   32
+  ],
+  [
+   "std_out/stdout-7884488.desched1  [.out]",
+   809993,
+   32
+  ],
+  [
+   ".git/objects/6c  [.(none)]",
+   605636,
+   7
+  ],
+  [
+   ".git/objects/a0  [.(none)]",
+   596240,
+   13
+  ],
+  [
+   "thread-scaling-test/report_files/libs/bootstrap  [.css]",
+   530147,
+   2
+  ],
+  [
+   "landscape_alaska_*/output/landscape_alaska_*_1950-1980spinup/processed  [.csv]",
+   512647,
+   30
+  ],
+  [
+   "landscape_alaska_*/supporting_data/soils_processed  [.tif]",
+   509150,
+   24
+  ],
+  [
+   ".git/objects/c3  [.(none)]",
+   471617,
+   9
+  ],
+  [
+   "std_out/stdout-7314028.desched1  [.out]",
+   438807,
+   16
+  ],
+  [
+   "std_out/stdout-7240526.desched1  [.out]",
+   438169,
+   16
+  ],
+  [
+   "std_out/stdout-7240527.desched1  [.out]",
+   438020,
+   16
+  ],
+  [
+   "std_out/stdout-7240528.desched1  [.out]",
+   437909,
+   16
+  ],
+  [
+   "std_out/stdout-7314030.desched1  [.out]",
+   437567,
+   16
+  ],
+  [
+   "std_out/stdout-7314027.desched1  [.out]",
+   437160,
+   16
+  ],
+  [
+   "std_out/stdout-7314026.desched1  [.out]",
+   436964,
+   16
+  ],
+  [
+   "std_out/stdout-7314029.desched1  [.out]",
+   436777,
+   16
+  ],
+  [
+   "std_out/stdout-7240530.desched1  [.out]",
+   436462,
+   16
+  ],
+  [
+   "std_out/stdout-7314031.desched1  [.out]",
+   436114,
+   16
+  ],
+  [
+   "std_out/stdout-7240529.desched1  [.out]",
+   435146,
+   16
+  ],
+  [
+   "std_out/stdout-7349729.desched1  [.out]",
+   434737,
+   16
+  ],
+  [
+   ".git/objects/85  [.(none)]",
+   352386,
+   15
+  ],
+  [
+   "std_out/stdout-7314032.desched1  [.out]",
+   218631,
+   8
+  ],
+  [
+   ".git/objects/a4  [.(none)]",
+   218599,
+   9
+  ],
+  [
+   "std_out/stdout-7349730.desched1  [.out]",
+   218105,
+   8
+  ],
+  [
+   "data/historic_fire/raw_data/fire  [.xml]",
+   215448,
+   3
+  ],
+  [
+   "workflow-output/analysis scripts_from_figshare  [.rmd]",
+   181177,
+   6
+  ],
+  [
+   "thread-scaling-test/report_files/libs/bootstrap  [.woff]",
+   180288,
+   1
+  ],
+  [
+   "data/cpcrw  [.tif]",
+   171281,
+   1
+  ],
+  [
+   "data/landscape_selection  [.shp]",
+   161832,
+   4
+  ],
+  [
+   "landscape_alaska_*/supporting_data/gis/dem  [.json]",
+   161422,
+   6
+  ],
+  [
+   "  [.md]",
+   161055,
+   7
+  ],
+  [
+   "data/lora_proj_temp/img  [.png]",
+   152619,
+   3
+  ],
+  [
+   "landscape_alaska_*/supporting_data/NorEsm2-MMssp126_dbh2.5_onlysimfalse_yr_1_iLand2.1/fire_regime  [.csv]",
+   151153,
+   16
+  ],
+  [
+   "scripts  [.r]",
+   150991,
+   20
+  ],
+  [
+   "thread-scaling-test/results  [.png]",
+   141554,
+   3
+  ],
+  [
+   ".git/objects/23  [.(none)]",
+   139601,
+   8
+  ]
+ ],
+ "largest": [
+  [
+   15564480512,
+   "landscape_alaska_05/snapshot/archive_2026-05_kbdiref-default-0.038/spinup_300.sqlite"
+  ],
+  [
+   14794121216,
+   "landscape_alaska_01/snapshot/spinup_300.sqlite"
+  ],
+  [
+   14296047616,
+   "landscape_alaska_03/snapshot/spinup_300.sqlite"
+  ],
+  [
+   13530554368,
+   "landscape_alaska_05/snapshot/spinup_300.sqlite"
+  ],
+  [
+   13419536384,
+   "landscape_alaska_01/snapshot/archive_2026-05_kbdiref-default-0.038/spinup_300.sqlite"
+  ],
+  [
+   13407121408,
+   "landscape_alaska_06/snapshot/spinup_300.sqlite"
+  ],
+  [
+   12089942016,
+   "landscape_alaska_06/snapshot/archive_2026-05_kbdiref-default-0.038/spinup_300.sqlite"
+  ],
+  [
+   10187268096,
+   "landscape_alaska_03/snapshot/archive_2026-05_kbdiref-default-0.038/spinup_300.sqlite"
+  ],
+  [
+   9590734848,
+   "landscape_alaska_04/snapshot/spinup_300.sqlite"
+  ],
+  [
+   9428176896,
+   "landscape_alaska_04/snapshot/archive_2026-05_kbdiref-default-0.038/spinup_300.sqlite"
+  ],
+  [
+   7187873792,
+   "iLandc_container/ilandv2p1.sif"
+  ],
+  [
+   7177957376,
+   "iLandc_container/ilandc.sif"
+  ],
+  [
+   6654447616,
+   "landscape_alaska_02/snapshot/archive_2026-05_kbdiref-default-0.038/spinup_300.sqlite"
+  ],
+  [
+   6031716352,
+   "landscape_alaska_02/snapshot/spinup_300.sqlite"
+  ],
+  [
+   2825618117,
+   ".git/objects/0f/4438b5e6a8523ee2897a0106e87fd018c88b2c"
+  ],
+  [
+   2815857636,
+   ".git/objects/fa/e966831c3074b7774155ec3b429df3cf5cc814"
+  ],
+  [
+   2498887680,
+   ".git/objects/pack/tmp_pack_cipsfI"
+  ],
+  [
+   2121306112,
+   "landscape_alaska_01/databases/NorEsm2-MMssp245.sqlite"
+  ],
+  [
+   2120916992,
+   "landscape_alaska_01/databases/NorEsm2-MMssp370.sqlite"
+  ],
+  [
+   2120482816,
+   "landscape_alaska_01/databases/NorEsm2-MMssp126.sqlite"
+  ],
+  [
+   2106306560,
+   "landscape_alaska_05/databases/TaiESM1ssp126.sqlite"
+  ],
+  [
+   2105864192,
+   "landscape_alaska_05/databases/NorEsm2-MMssp245.sqlite"
+  ],
+  [
+   2105561088,
+   "landscape_alaska_03/databases/TaiESM1ssp126.sqlite"
+  ],
+  [
+   2105274368,
+   "landscape_alaska_05/databases/NorEsm2-MMssp370.sqlite"
+  ],
+  [
+   2105040896,
+   "landscape_alaska_05/databases/NorEsm2-MMssp126.sqlite"
+  ],
+  [
+   2104999936,
+   "landscape_alaska_03/databases/NorEsm2-MMssp245.sqlite"
+  ],
+  [
+   2104156160,
+   "landscape_alaska_03/databases/NorEsm2-MMssp370.sqlite"
+  ],
+  [
+   2103205888,
+   "landscape_alaska_03/databases/NorEsm2-MMssp126.sqlite"
+  ],
+  [
+   2101825536,
+   "landscape_alaska_05/databases/UKESM1-0-LLssp126.sqlite"
+  ],
+  [
+   2101166080,
+   "landscape_alaska_03/databases/UKESM1-0-LLssp126.sqlite"
+  ],
+  [
+   2033336320,
+   "landscape_alaska_06/databases/NorEsm2-MMssp245.sqlite"
+  ],
+  [
+   2032975872,
+   "landscape_alaska_06/databases/TaiESM1ssp126.sqlite"
+  ],
+  [
+   2032459776,
+   "landscape_alaska_06/databases/NorEsm2-MMssp370.sqlite"
+  ],
+  [
+   2032365568,
+   "landscape_alaska_06/databases/NorEsm2-MMssp126.sqlite"
+  ],
+  [
+   2028367872,
+   "landscape_alaska_06/databases/UKESM1-0-LLssp126.sqlite"
+  ],
+  [
+   1966682112,
+   "landscape_alaska_02/databases/NorEsm2-MMssp245.sqlite"
+  ],
+  [
+   1966014464,
+   "landscape_alaska_02/databases/NorEsm2-MMssp126.sqlite"
+  ],
+  [
+   1965473792,
+   "landscape_alaska_02/databases/NorEsm2-MMssp370.sqlite"
+  ],
+  [
+   1963737088,
+   "landscape_alaska_02/databases/TaiESM1ssp126.sqlite"
+  ],
+  [
+   1960153088,
+   "landscape_alaska_02/databases/UKESM1-0-LLssp126.sqlite"
+  ],
+  [
+   1957011456,
+   "landscape_alaska_04/databases/TaiESM1ssp126.sqlite"
+  ],
+  [
+   1956962304,
+   "landscape_alaska_04/databases/NorEsm2-MMssp245.sqlite"
+  ],
+  [
+   1956126720,
+   "landscape_alaska_04/databases/NorEsm2-MMssp370.sqlite"
+  ],
+  [
+   1955917824,
+   "landscape_alaska_04/databases/NorEsm2-MMssp126.sqlite"
+  ],
+  [
+   1952104448,
+   "landscape_alaska_04/databases/UKESM1-0-LLssp126.sqlite"
+  ],
+  [
+   1708412928,
+   "landscape_alaska_01/databases/TaiESM1ssp370.sqlite"
+  ],
+  [
+   1707286528,
+   "landscape_alaska_01/databases/UKESM1-0-LLssp370.sqlite"
+  ],
+  [
+   1706516480,
+   "landscape_alaska_01/databases/TaiESM1ssp245.sqlite"
+  ],
+  [
+   1706049536,
+   "landscape_alaska_01/databases/UKESM1-0-LLssp245.sqlite"
+  ],
+  [
+   1704730624,
+   "landscape_alaska_01/databases/TaiESM1ssp126.sqlite"
+  ],
+  [
+   1701920768,
+   "landscape_alaska_01/databases/UKESM1-0-LLssp126.sqlite"
+  ],
+  [
+   1697210368,
+   "landscape_alaska_05/databases/UKESM1-0-LLssp370.sqlite"
+  ],
+  [
+   1696448512,
+   "landscape_alaska_03/databases/UKESM1-0-LLssp370.sqlite"
+  ],
+  [
+   1694199808,
+   "landscape_alaska_05/databases/UKESM1-0-LLssp245.sqlite"
+  ],
+  [
+   1694072832,
+   "landscape_alaska_05/databases/TaiESM1ssp370.sqlite"
+  ],
+  [
+   1693773824,
+   "landscape_alaska_03/databases/UKESM1-0-LLssp245.sqlite"
+  ],
+  [
+   1693491200,
+   "landscape_alaska_03/databases/TaiESM1ssp370.sqlite"
+  ],
+  [
+   1692995584,
+   "landscape_alaska_05/databases/TaiESM1ssp245.sqlite"
+  ],
+  [
+   1692385280,
+   "landscape_alaska_03/databases/TaiESM1ssp245.sqlite"
+  ],
+  [
+   1638629376,
+   "landscape_alaska_06/databases/UKESM1-0-LLssp370.sqlite"
+  ]
+ ]
+}
